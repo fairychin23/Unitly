@@ -23,7 +23,7 @@ export default function Layout() {
               className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-white sm:text-xl"
             >
               <img
-                src="/logo.svg"
+                src="/favicon.svg"
                 alt=""
                 width={28}
                 height={28}
