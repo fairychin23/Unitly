@@ -8,12 +8,10 @@ const LETTERS = ['A', 'B+', 'B', 'C+', 'C', 'D', 'F', 'FD'];
 export default function HowItWorks() {
   return (
     <section className="space-y-6 sm:space-y-8">
-      <PageHeader title="How QPI Works">
-        Your Quality Point Index is the unit-weighted average of your grade points.
-      </PageHeader>
+      <PageHeader title="How QPI Works" />
 
       <Card className="space-y-3">
-        <h2 className="text-lg font-semibold text-ink">The formula</h2>
+        <h2 className="font-serif text-2xl font-bold text-ink">The formula</h2>
         <p className="rounded-xl bg-surface p-4 text-center font-mono text-sm text-ink sm:text-base">
           QPI = Σ (grade point × units) ÷ Σ units
         </p>
@@ -27,7 +25,7 @@ export default function HowItWorks() {
       </Card>
 
       <Card className="space-y-4">
-        <h2 className="text-lg font-semibold text-ink">Grade points</h2>
+        <h2 className="font-serif text-2xl font-bold text-ink">Grade points</h2>
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
           {LETTERS.map((g) => (
             <div key={g} className="rounded-xl bg-surface p-3 text-center">
@@ -50,7 +48,7 @@ export default function HowItWorks() {
       </Card>
 
       <Card className="space-y-3">
-        <h2 className="text-lg font-semibold text-ink">Honors</h2>
+        <h2 className="font-serif text-2xl font-bold text-ink">Honors</h2>
         <ul className="divide-y divide-line text-sm">
           {HONORS.map((h) => (
             <li key={h.label} className="flex justify-between py-2">

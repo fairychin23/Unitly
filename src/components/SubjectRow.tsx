@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { RowView } from "../hooks/useQpiCalculator";
 import type { ProgramActions } from "../hooks/useProgramState";
 import { formatUnits } from "../lib/qpi";
+import { titleCase } from "../lib/text";
 import { GradeInput } from "./GradeInput";
 
 interface Props {
@@ -89,7 +90,7 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
 
   if (row.custom) {
     return (
-      <li className="flex flex-wrap items-center gap-2 bg-addu/[0.03] px-3 py-2.5 sm:flex-nowrap sm:px-4 dark:bg-addu-light/[0.04]">
+      <li className="flex flex-wrap items-center gap-2 rounded-lg bg-addu/[0.04] px-2.5 py-3 sm:flex-nowrap sm:px-3 dark:bg-addu-light/[0.04]">
         <input
           autoFocus={autoFocus}
           aria-label="Custom subject code"
@@ -137,7 +138,7 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
   }
 
   return (
-    <li className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
+    <li className="flex items-center gap-3 rounded-lg px-2.5 py-3 transition-colors hover:bg-slate-50 sm:px-3">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-mono text-sm font-semibold text-addu dark:text-addu-light">{row.code}</span>
@@ -147,7 +148,7 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
             </span>
           )}
         </div>
-        <p className="text-sm leading-snug text-slate-700 dark:text-slate-300">{row.title}</p>
+        <p className="text-[0.9375rem] leading-snug text-ink dark:text-slate-300">{titleCase(row.title)}</p>
       </div>
       <UnitsEditor row={row} actions={actions} />
       <GradeInput value={row.gradeText} label={gradeLabel} onChange={(v) => actions.setGrade(row.id, v)} />

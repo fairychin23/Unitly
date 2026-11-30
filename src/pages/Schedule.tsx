@@ -10,6 +10,7 @@ import {
   meetingsForDay,
   parseSisSchedule,
 } from '../lib/schedule';
+import { titleCase } from '../lib/text';
 import type { Day, Subject } from '../types/schedule';
 
 const STORAGE_KEY = 'unitly.schedule.v1';
@@ -148,9 +149,7 @@ export default function Schedule() {
 
   return (
     <section className="space-y-5 sm:space-y-6">
-      <PageHeader title="Schedule">
-        Copy your subjects table from the AdDU SIS and paste it here.
-      </PageHeader>
+      <PageHeader title="Schedule" />
 
       {hasSchedule ? (
         <details className="group rounded-card bg-paper shadow-raise">
@@ -216,7 +215,7 @@ export default function Schedule() {
             <div className="rounded-sheet bg-paper p-3 shadow-sheet sm:p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1 sm:mb-5 sm:px-0">
                 <div>
-                  <h2 className="text-lg font-bold tracking-tight">My classes</h2>
+                  <h2 className="font-serif text-2xl font-bold">My classes</h2>
                   <p className="text-sm text-ink-muted tabular-nums">
                     {subjects.length} subjects, {totalUnits} units
                   </p>
@@ -317,7 +316,7 @@ function PasteForm({
         rows={6}
         spellCheck={false}
         placeholder={
-          'SUBJ. NO   DESCRIPTIVE TITLE   SCHEDULE   UNIT\nCS 3142   ALGORITHMS AND COMPLEXITY   * 10:30A-12:00P C502 MW *   3/3'
+          'Copy your subjects table from the AdDU SIS and paste it here, e.g.\n\nSUBJ. NO   DESCRIPTIVE TITLE   SCHEDULE   UNIT\nCS 3142   ALGORITHMS AND COMPLEXITY   * 10:30A-12:00P C502 MW *   3/3'
         }
         className="block w-full resize-y rounded-xl border border-line bg-white px-3 py-2.5 font-mono text-base leading-relaxed sm:text-xs text-ink placeholder:text-ink-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
       />
@@ -600,20 +599,6 @@ function describeMeetings(s: Subject): string {
     groups.set(key, [...(groups.get(key) ?? []), m.day]);
   }
   return [...groups].map(([time, ds]) => `${ds.join('')} ${time}`).join('  /  ');
-}
-
-const KEEP_UPPER = /^(?:[IVX]+|HCI|CS|IT|GE|PE|NSTP|\d+)$/;
-
-function titleCase(t: string): string {
-  return t
-    .toLowerCase()
-    .split(' ')
-    .map((w, i) => {
-      if (KEEP_UPPER.test(w.toUpperCase())) return w.toUpperCase();
-      if (i > 0 && ['and', 'of', 'the', 'in', 'for', 'to', 'a'].includes(w)) return w;
-      return w.charAt(0).toUpperCase() + w.slice(1);
-    })
-    .join(' ');
 }
 
 function duration(min: number): string {

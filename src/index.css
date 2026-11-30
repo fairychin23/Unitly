@@ -8,47 +8,95 @@
  * Every token here becomes a utility: bg-brand, text-ink-muted, rounded-card, font-sans, etc.
  */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Serif display face for page and section titles, after addu.edu.ph */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace;
 
-  /* One deep blue accent (matches the logo tile) */
+  /*
+   * Palette sampled from the Unitly logo (public/logo.png):
+   * royal-blue tile #033ea5, bright stem highlight #3069c4, and the glassy ice blues of the U ribbon.
+   */
+  --color-navy: #0b1f4b; /* deepest text/heading tone: the tile blue taken toward ink */
   --color-brand: #033ea5;
-  --color-brand-hover: #023289;
-  --color-brand-soft: #e6edf9;
+  --color-brand-hover: #02338a;
+  --color-brand-deep: #022b75;
+  --color-brand-bright: #3069c4;
+  --color-brand-soft: #e3eefc;
+  --color-ice: #c5defc;
+  --color-ice-strong: #a0c2f0;
 
-  /* Calculator accents, aligned to the brand blue */
+  /* Calculator accents, aligned to the same palette */
   --color-addu: #033ea5;
-  --color-addu-dark: #002147;
-  --color-addu-light: #4d7cff;
+  --color-addu-dark: #022b75;
+  --color-addu-light: #3069c4;
 
-  /* Neutrals: a cool blue-grey desk with white paper on top */
-  --color-canvas: #eef1f6;
+  /* Neutrals with an ice-blue cast so white panels feel like the logo's ribbon on its tile */
+  --color-canvas: #eef4fc;
   --color-paper: #ffffff;
-  --color-surface: #f5f7fb;
-  --color-line: #dfe4ec;
-  --color-ink: #111827;
-  --color-ink-muted: #5b6475;
+  --color-surface: #f3f8fe;
+  --color-line: #d6e4f5;
+  --color-ink: #0b1f4b;
+  --color-ink-muted: #4f5f80;
 
-  --radius-card: 1rem;
-  --radius-sheet: 1.5rem;
+  /*
+   * One shape system. Surfaces (cards, panels, menus, the QPI bar) share --radius-card;
+   * controls inside them use the smaller steps; actions (buttons, nav, badges) are pills.
+   */
+  --radius-card: 0.875rem;
+  --radius-sheet: 0.875rem;
+  --radius-2xl: 0.875rem;
+  --radius-xl: 0.625rem;
+  --radius-lg: 0.5rem;
+  --radius-md: 0.375rem;
+  --radius-sm: 0.25rem;
 
-  /* Depth: a crisp contact edge plus a soft blue-tinted ambient shadow */
+  /*
+   * The calculator components were written against Tailwind's slate greys. Remapping the slate
+   * scale here puts them on the same ink-blue neutrals as the rest of the site (50 = surface,
+   * 200 = line, 600 = ink-muted, 900 = ink) without touching every class.
+   */
+  --color-slate-50: #f3f8fe;
+  --color-slate-100: #e8f0fb;
+  --color-slate-200: #d6e4f5;
+  --color-slate-300: #bfcfe6;
+  --color-slate-400: #8c9cba;
+  --color-slate-500: #66779b;
+  --color-slate-600: #4f5f80;
+  --color-slate-700: #364670;
+  --color-slate-800: #1f2f5a;
+  --color-slate-900: #0b1f4b;
+  --color-slate-950: #071535;
+
+  /* Depth: a crisp edge plus a soft logo-blue ambient shadow */
   --shadow-sheet:
-    0 0 0 1px rgb(15 23 42 / 0.04), 0 1px 2px rgb(15 23 42 / 0.06),
-    0 18px 40px -18px rgb(3 62 165 / 0.28);
-  --shadow-raise: 0 1px 2px rgb(15 23 42 / 0.08), 0 3px 8px -3px rgb(3 62 165 / 0.3);
+    0 0 0 1px rgb(3 62 165 / 0.06), 0 1px 2px rgb(11 31 75 / 0.06), 0 12px 28px -14px rgb(3 62 165 / 0.28);
+  --shadow-raise: 0 1px 2px rgb(11 31 75 / 0.1), 0 4px 10px -4px rgb(3 62 165 / 0.35);
 }
 
 @layer components {
-  /* Top band: brand blue with a faint timetable grid and a soft light source top-right */
-  .band {
+  /*
+   * Full-width title block (PageHeader) in the logo's royal blue, with translucent ice-blue
+   * ribbons sweeping in from the right like the U's folds. The ::before layer spans the
+   * viewport; Layout's root clips horizontal overflow so it never causes sideways scroll.
+   */
+  .title-band {
+    position: relative;
+    isolation: isolate;
+  }
+  .title-band::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
     background:
-      radial-gradient(70% 90% at 90% -10%, rgb(255 255 255 / 0.18), transparent 60%),
-      linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px) 0 0 / 100% 26px,
-      linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px) 0 0 / 64px 100%,
-      linear-gradient(180deg, #0b4bc0 0%, var(--color-brand) 100%);
-    /* Solid behind the header and title, then dissolve into the canvas: no hard edge. */
-    mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 320' preserveAspectRatio='xMaxYMax slice'%3E%3Cpath d='M640 320C780 150 960 70 1200 40V320Z' fill='%23ffffff' fill-opacity='.06'/%3E%3Cpath d='M800 320C900 200 1040 150 1200 140V320Z' fill='%23c5defc' fill-opacity='.13'/%3E%3Cpath d='M960 320C1030 260 1110 236 1200 232V320Z' fill='%23d8eafb' fill-opacity='.16'/%3E%3Cpath d='M780 320C900 210 1040 160 1200 120' fill='none' stroke='%23d8eafb' stroke-opacity='.3' stroke-width='1.5'/%3E%3C/svg%3E")
+        right bottom / cover no-repeat,
+      radial-gradient(60% 120% at 0% 0%, rgb(48 105 196 / 0.55), transparent 70%),
+      linear-gradient(180deg, var(--color-brand) 0%, var(--color-brand-deep) 100%);
   }
 }
 

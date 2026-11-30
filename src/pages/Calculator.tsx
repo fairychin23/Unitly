@@ -8,7 +8,7 @@ import { YearSection } from "../components/YearSection";
 import { useCurriculum } from "../hooks/useCurriculum";
 import { useProgramState } from "../hooks/useProgramState";
 import { useQpiCalculator } from "../hooks/useQpiCalculator";
-import { DEANS_LIST_MIN, HONORS } from "../lib/qpi";
+import { titleCase } from "../lib/text";
 import { downloadBackup, emptyState, KEYS, parseBackup, readItem, saveProgramState, writeItem } from "../lib/storage";
 import type { Program } from "../types/curriculum";
 
@@ -63,9 +63,7 @@ export default function Calculator() {
   return (
     <section className="space-y-6 sm:space-y-8">
       <div className="space-y-4">
-        <PageHeader title="QPI Calculator">
-          Pick your program and type in your grades — your semestral, yearly and cumulative QPI update instantly.
-        </PageHeader>
+        <PageHeader title="QPI Calculator" />
 
         {curriculum.status === "loading" && (
           <div className="h-14 animate-pulse rounded-xl bg-white/30" aria-label="Loading curriculum" />
@@ -81,26 +79,11 @@ export default function Calculator() {
         )}
       </div>
 
-      {!program && curriculum.status === "ready" && (
-        <Card className="space-y-2 text-sm text-ink-muted">
-          <p className="font-medium text-ink">Start by choosing your degree program above.</p>
-          <p>
-            Search by code (BS-IT), name (Computer Science) or division (NS). Your grades are saved in this browser only
-            — no login, nothing uploaded.
-          </p>
-        </Card>
-      )}
-
       {program && summary && (
         <>
           <Card className="space-y-4">
             <div>
-              <h2 className="text-lg font-bold text-ink sm:text-xl">{program.description}</h2>
-              <p className="text-sm text-ink-muted">
-                {program.code}
-                {program.division && ` · ${program.division}`} · Type a grade (A, B+, 3.5…) or tap the arrow. Enter
-                jumps to the next subject.
-              </p>
+              <h2 className="font-serif text-2xl font-bold text-ink sm:text-[1.75rem]">{titleCase(program.description)}</h2>
             </div>
             <Toolbar
               hasData={hasData}
@@ -137,19 +120,6 @@ export default function Calculator() {
         </>
       )}
 
-      <div className="space-y-1.5 text-xs text-ink-muted">
-        {fetchedAt && (
-          <p>
-            Curriculum data fetched <strong className="font-semibold text-ink">{fetchedAt}</strong> · {programs.length}{" "}
-            programs.
-          </p>
-        )}
-        <p>
-          Honors shown are estimates: {HONORS.map((h) => `${h.label} ${h.min.toFixed(2)}`).join(", ")}, and Dean's List{" "}
-          {DEANS_LIST_MIN.toFixed(2)} per semester. Confirm cutoffs and any extra requirements in the current AdDU
-          Student Handbook.
-        </p>
-      </div>
     </section>
   );
 }

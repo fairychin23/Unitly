@@ -18,11 +18,11 @@ export function SemesterCard({ section, actions, precise }: Props) {
 
   return (
     <section
-      className={`overflow-hidden rounded-2xl border bg-white shadow-sm dark:bg-slate-900 ${
-        projected ? "border-dashed border-addu/40 dark:border-addu-light/40" : "border-slate-200 dark:border-slate-800"
+      className={`overflow-hidden rounded-card bg-paper shadow-sheet dark:bg-slate-900 ${
+        projected ? "border border-dashed border-addu/40 dark:border-addu-light/40" : ""
       }`}
     >
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-slate-100 px-3 py-3 sm:px-4 dark:border-slate-800">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
         <div className="min-w-0 flex-1">
           <h3 className="flex flex-wrap items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
             {section.label}
@@ -60,19 +60,21 @@ export function SemesterCard({ section, actions, precise }: Props) {
         </div>
       </header>
 
-      <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+      <ul className="px-1.5 sm:px-2">
         {section.rows.map((row) => (
           <SubjectRow key={row.id} row={row} section={section.key} actions={actions} autoFocus={row.id === newId} />
         ))}
       </ul>
 
-      <button
-        type="button"
-        onClick={() => setNewId(actions.addCustom(section.key))}
-        className="flex h-11 w-full items-center justify-center gap-1.5 border-t border-slate-100 text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-addu dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-addu-light"
-      >
-        <span className="text-lg leading-none">+</span> Add subject
-      </button>
+      <div className="px-1.5 pt-1 pb-1.5 sm:px-2 sm:pb-2">
+        <button
+          type="button"
+          onClick={() => setNewId(actions.addCustom(section.key))}
+          className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-addu dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-addu-light"
+        >
+          <span className="text-lg leading-none">+</span> Add subject
+        </button>
+      </div>
     </section>
   );
 }

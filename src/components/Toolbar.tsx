@@ -9,7 +9,7 @@ interface Props {
 }
 
 const btn =
-  "inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 const neutral =
   "border-slate-200 bg-white text-slate-700 hover:border-addu hover:text-addu dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-addu-light dark:hover:text-addu-light";
 const danger =

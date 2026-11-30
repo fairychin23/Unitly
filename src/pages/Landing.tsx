@@ -24,10 +24,7 @@ const features = [
 export default function Landing() {
   return (
     <section className="space-y-6 sm:space-y-8">
-      <PageHeader title="Your QPI, instantly.">
-        A free QPI calculator and schedule planner for Ateneo de Davao students. No login — everything stays in your
-        browser.
-      </PageHeader>
+      <PageHeader title="Your QPI, instantly." />
       <Card className="space-y-6">
         <div className="flex flex-wrap gap-3">
           <Link
@@ -46,7 +43,7 @@ export default function Landing() {
         <ul className="grid gap-4 sm:grid-cols-2">
           {features.map((f) => (
             <li key={f.title} className="rounded-xl bg-surface p-4">
-              <h2 className="font-semibold text-ink">{f.title}</h2>
+              <h2 className="font-serif text-xl font-bold text-ink">{f.title}</h2>
               <p className="mt-1 text-sm text-ink-muted">{f.body}</p>
             </li>
           ))}

@@ -1,5 +1,6 @@
 import { forwardRef, useId, useMemo, useState } from "react";
 import type { Program } from "../types/curriculum";
+import { titleCase } from "../lib/text";
 
 interface Props {
   programs: Program[];
@@ -119,7 +120,7 @@ export const ProgramSelector = forwardRef<HTMLInputElement, Props>(function Prog
                   {p.code}
                   {selected?.code === p.code && <span className="ml-2 text-xs font-normal text-addu dark:text-addu-light">current</span>}
                 </span>
-                <span className="block truncate text-sm text-slate-500 dark:text-slate-400">{p.description}</span>
+                <span className="block truncate text-sm text-slate-500 dark:text-slate-400">{titleCase(p.description)}</span>
               </span>
               {p.division && (
                 <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
