@@ -142,9 +142,12 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-mono text-sm font-semibold text-addu dark:text-addu-light">{row.code}</span>
-          {nonCredit && (
-            <span className="rounded bg-slate-100 px-1.5 py-px text-[11px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-              non-credit
+          {(nonCredit || row.excluded) && (
+            <span
+              title={row.excluded ? "ASF and NSTP grades are not included in the QPI" : undefined}
+              className="rounded bg-slate-100 px-1.5 py-px text-[11px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+            >
+              {row.excluded ? "not in QPI" : "non-credit"}
             </span>
           )}
         </div>

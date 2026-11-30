@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { SectionView } from "../hooks/useQpiCalculator";
 import type { ProgramActions } from "../hooks/useProgramState";
-import { formatQpi, formatUnits, isDeansList } from "../lib/qpi";
+import { formatQpi, formatUnits, semesterList } from "../lib/qpi";
 import { SubjectRow } from "./SubjectRow";
 
 interface Props {
@@ -14,7 +14,7 @@ export function SemesterCard({ section, actions, precise }: Props) {
   const [newId, setNewId] = useState<string | null>(null);
   const { result } = section;
   const projected = !section.completed && section.hasGrades && section.key !== "other";
-  const deans = section.key !== "other" && isDeansList(result.qpi);
+  const list = section.key !== "other" ? semesterList(result.qpi, result.gradedUnits, section.hasFailure) : null;
 
   return (
     <section
@@ -31,9 +31,9 @@ export function SemesterCard({ section, actions, precise }: Props) {
                 Projected
               </span>
             )}
-            {deans && (
+            {list && (
               <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-300">
-                Dean's List
+                {list}
               </span>
             )}
           </h3>

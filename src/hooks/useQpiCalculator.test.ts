@@ -56,4 +56,45 @@ describe("buildSummary", () => {
     expect(sum.actual?.qpi).toBeCloseTo((20 + 9) / 8);
     expect(sum.cumulative.gradedUnits).toBe(10);
   });
+
+  it("leaves ASF and NSTP out of the QPI and unit totals, even with units (AdDU 17.5)", () => {
+    const withUnits: Program = {
+      code: "T",
+      description: "Test",
+      division: "X",
+      years: [
+        {
+          year: 1,
+          semesters: [
+            {
+              semester: 1,
+              subjects: [
+                { id: "a", code: "CS 1130", title: "", units: 3 },
+                { id: "s", code: "ASF 1101", title: "", units: 2 },
+                { id: "n", code: "NSTP 1", title: "", units: 3 },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const s = emptyState();
+    s.grades = { a: "B", s: "A", n: "D" };
+    const sum = buildSummary(withUnits, s);
+    const sem = sum.years[0].sections[0];
+
+    expect(sem.result.qpi).toBe(3);
+    expect(sem.result.gradedUnits).toBe(3);
+    expect(sem.totalUnits).toBe(3);
+    expect(sem.rows.filter((r) => r.excluded).map((r) => r.code)).toEqual(["ASF 1101", "NSTP 1"]);
+  });
+
+  it("flags F and FD for honors and list eligibility", () => {
+    const s = emptyState();
+    s.grades = { a: "A", b: "FD", c: "A" };
+    const sum = buildSummary(program, s);
+    expect(sum.years[0].sections[0].hasFailure).toBe(true);
+    expect(sum.years[0].sections[1].hasFailure).toBe(false);
+    expect(sum.hasFailure).toBe(true);
+  });
 });

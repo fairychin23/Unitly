@@ -26,33 +26,52 @@ export function computeQpi(rows: QpiRow[]): QpiResult {
 }
 
 /**
- * Honors cutoffs (standard Ateneo values). Check these against the current AdDU
- * Student Handbook; extra rules such as minimum grades are not applied here.
+ * AdDU Academic Policies (addu.edu.ph/academic-policies), sections 15 and 20:
+ * - the QPI is rounded off to four decimal places, and cutoffs are read against that value;
+ * - graduation honors need a cumulative QPI in range and no F or FD in any subject
+ *   (plus 80% of courses taken at AdDU, which the calculator can't know);
+ * - President's and Dean's List need a semestral QPI in range, at least 15 units that
+ *   semester, and no F or FD.
  */
 export const HONORS = [
-  { min: 3.85, label: "Summa Cum Laude" },
-  { min: 3.65, label: "Magna Cum Laude" },
-  { min: 3.45, label: "Cum Laude" },
+  { min: 3.8, label: "Summa Cum Laude" },
+  { min: 3.6, label: "Magna Cum Laude" },
+  { min: 3.4, label: "Cum Laude" },
 ] as const;
 
-export const DEANS_LIST_MIN = 3.35;
+export const SEMESTER_LISTS = [
+  { min: 3.7, label: "President's List" },
+  { min: 3.4, label: "Dean's List" },
+] as const;
 
-/** Small epsilon so floating-point noise (e.g. 3.4499999) can't push a value across a cutoff. */
+export const LIST_MIN_UNITS = 15;
+
+/** Small epsilon so floating-point noise (e.g. 3.39999999) can't decide a rounding or a cutoff. */
 const EPS = 1e-9;
 
-export function latinHonor(qpi: number | null): string | null {
-  if (qpi === null) return null;
-  return HONORS.find((h) => qpi + EPS >= h.min)?.label ?? null;
+/** The QPI as AdDU states it: rounded off to four decimal places. */
+export function roundQpi(qpi: number): number {
+  return Math.round(qpi * 10000 + EPS) / 10000;
 }
 
-export function isDeansList(qpi: number | null): boolean {
-  return qpi !== null && qpi + EPS >= DEANS_LIST_MIN;
+/** Latin honor for a cumulative QPI; none if any subject has an F or FD. */
+export function latinHonor(qpi: number | null, hasFailure = false): string | null {
+  if (qpi === null || hasFailure) return null;
+  const q = roundQpi(qpi);
+  return HONORS.find((h) => q + EPS >= h.min)?.label ?? null;
 }
 
-/** 2 decimals rounded by default; precise mode shows 4 decimals truncated (never flatters). */
+/** President's List or Dean's List for one semester, or null if it doesn't qualify. */
+export function semesterList(qpi: number | null, gradedUnits: number, hasFailure = false): string | null {
+  if (qpi === null || hasFailure || gradedUnits + EPS < LIST_MIN_UNITS) return null;
+  const q = roundQpi(qpi);
+  return SEMESTER_LISTS.find((l) => q + EPS >= l.min)?.label ?? null;
+}
+
+/** 2 decimals by default; precise mode shows the official 4-decimal rounded QPI. */
 export function formatQpi(qpi: number | null, precise = false): string {
   if (qpi === null) return "—";
-  if (precise) return (Math.floor(qpi * 10000 + EPS) / 10000).toFixed(4);
+  if (precise) return roundQpi(qpi).toFixed(4);
   return qpi.toFixed(2);
 }
 

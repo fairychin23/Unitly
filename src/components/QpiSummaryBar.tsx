@@ -13,7 +13,7 @@ interface Props {
 export function QpiSummaryBar({ programCode, summary, precise, onTogglePrecise, onChangeProgram }: Props) {
   const cum = summary.cumulative;
   const actual = summary.actual;
-  const honor = latinHonor(cum.qpi);
+  const honor = latinHonor(cum.qpi, summary.hasFailure);
 
   return (
     <div className="sticky top-0 z-20 -mx-4 bg-brand px-4 py-2.5 text-white shadow-raise sm:mx-0 sm:rounded-card sm:px-5">
@@ -56,7 +56,7 @@ export function QpiSummaryBar({ programCode, summary, precise, onTogglePrecise, 
             type="button"
             onClick={onTogglePrecise}
             aria-pressed={precise}
-            title="Show 4 decimal places (truncated) for honors checking"
+            title="Show the official 4-decimal QPI used for honors"
             className={`hidden h-9 rounded-lg px-2 font-mono text-xs sm:block ${
               precise ? "bg-white text-brand" : "text-white/80 hover:bg-white/10"
             }`}

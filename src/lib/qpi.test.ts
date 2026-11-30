@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeQpi, formatQpi, isDeansList, latinHonor } from "./qpi";
+import { computeQpi, formatQpi, latinHonor, roundQpi, semesterList } from "./qpi";
 
 describe("computeQpi", () => {
   it("weights by units", () => {
@@ -35,38 +35,59 @@ describe("computeQpi", () => {
   });
 });
 
-describe("honors", () => {
-  it("applies cutoffs at the boundaries", () => {
-    expect(latinHonor(3.85)).toBe("Summa Cum Laude");
-    expect(latinHonor(3.8499)).toBe("Magna Cum Laude");
-    expect(latinHonor(3.65)).toBe("Magna Cum Laude");
-    expect(latinHonor(3.6499)).toBe("Cum Laude");
-    expect(latinHonor(3.45)).toBe("Cum Laude");
-    expect(latinHonor(3.4499)).toBeNull();
+describe("graduation honors (AdDU 20.2)", () => {
+  it("applies the official cutoffs at the boundaries", () => {
+    expect(latinHonor(4)).toBe("Summa Cum Laude");
+    expect(latinHonor(3.8)).toBe("Summa Cum Laude");
+    expect(latinHonor(3.7999)).toBe("Magna Cum Laude");
+    expect(latinHonor(3.6)).toBe("Magna Cum Laude");
+    expect(latinHonor(3.5999)).toBe("Cum Laude");
+    expect(latinHonor(3.4)).toBe("Cum Laude");
+    expect(latinHonor(3.3999)).toBeNull();
     expect(latinHonor(null)).toBeNull();
   });
 
-  it("dean's list at 3.35", () => {
-    expect(isDeansList(3.35)).toBe(true);
-    expect(isDeansList(3.3499)).toBe(false);
-    expect(isDeansList(null)).toBe(false);
+  it("reads the cutoff against the QPI rounded to four decimals", () => {
+    expect(roundQpi(3.39995)).toBe(3.4);
+    expect(latinHonor(3.39995)).toBe("Cum Laude");
+    expect(latinHonor(3.39994)).toBeNull();
+  });
+
+  it("is ruled out by any F or FD", () => {
+    expect(latinHonor(3.9, true)).toBeNull();
   });
 
   it("is robust to float noise", () => {
-    // (3.5*3 + 3.5*3 + 3*1) / 7 ≈ 3.4285…; construct an exact 3.45 via units
     const r = computeQpi([
-      { units: 9, points: 3.5 },
-      { units: 1, points: 3 },
-    ]);
-    expect(r.qpi).toBeCloseTo(3.45);
+      { units: 6, points: 3.5 },
+      { units: 3, points: 3 },
+      { units: 1, points: 4 },
+    ]); // (21 + 9 + 4) / 10 = 3.4
     expect(latinHonor(r.qpi)).toBe("Cum Laude");
   });
 });
 
+describe("President's and Dean's List (AdDU 20.1)", () => {
+  it("uses the semestral cutoffs", () => {
+    expect(semesterList(3.7, 18)).toBe("President's List");
+    expect(semesterList(3.6999, 18)).toBe("Dean's List");
+    expect(semesterList(3.4, 18)).toBe("Dean's List");
+    expect(semesterList(3.3999, 18)).toBeNull();
+    expect(semesterList(null, 18)).toBeNull();
+  });
+
+  it("needs at least 15 units and no F or FD", () => {
+    expect(semesterList(3.9, 15)).toBe("President's List");
+    expect(semesterList(3.9, 14)).toBeNull();
+    expect(semesterList(3.9, 18, true)).toBeNull();
+  });
+});
+
 describe("formatQpi", () => {
-  it("rounds to 2 and truncates to 4 in precise mode", () => {
+  it("shows 2 decimals, and the official 4-decimal rounding in precise mode", () => {
     expect(formatQpi(3.44999)).toBe("3.45");
-    expect(formatQpi(3.44999, true)).toBe("3.4499");
+    expect(formatQpi(3.44999, true)).toBe("3.4500");
+    expect(formatQpi(3.44994, true)).toBe("3.4499");
     expect(formatQpi(4, true)).toBe("4.0000");
   });
 });

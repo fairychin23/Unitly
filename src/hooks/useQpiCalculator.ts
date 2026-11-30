@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { Program } from "../types/curriculum";
-import { parseGrade, type ParsedGrade } from "../lib/grades";
+import { isExcludedFromQpi, isFailing, parseGrade, type ParsedGrade } from "../lib/grades";
 import { computeQpi, type QpiResult } from "../lib/qpi";
 import type { ProgramState } from "../lib/storage";
 
@@ -14,7 +14,10 @@ export interface RowView {
   custom: boolean;
   gradeText: string;
   grade: ParsedGrade;
+  /** Grade points that count toward QPI; null when blank, neutral, or the subject is excluded. */
   points: number | null;
+  /** ASF or NSTP: graded, but never part of the QPI or the unit totals. */
+  excluded: boolean;
 }
 
 export interface SectionView {
@@ -27,6 +30,8 @@ export interface SectionView {
   totalUnits: number;
   completed: boolean;
   hasGrades: boolean;
+  /** Any F or FD in this semester, which rules out Dean's and President's List. */
+  hasFailure: boolean;
 }
 
 export interface YearView {
@@ -43,6 +48,8 @@ export interface QpiSummary {
   /** QPI using only semesters marked completed; null if none are marked. */
   actual: QpiResult | null;
   totalUnits: number;
+  /** Any F or FD anywhere, which rules out graduation honors. */
+  hasFailure: boolean;
 }
 
 export const OTHER_KEY = "other";
@@ -57,13 +64,15 @@ export function semesterLabel(sem: number): string {
 const ORDINAL = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
 export const yearLabel = (y: number) => (ORDINAL[y] ? `${ORDINAL[y]} Year` : `Year ${y}`);
 
-const creditUnits = (rows: RowView[]) => rows.reduce((t, r) => t + (r.units > 0 ? r.units : 0), 0);
+const creditUnits = (rows: RowView[]) => rows.reduce((t, r) => t + (r.units > 0 && !r.excluded ? r.units : 0), 0);
+const anyFailing = (rows: RowView[]) => rows.some((r) => isFailing(r.grade.mark));
 
 export function buildSummary(program: Program, state: ProgramState): QpiSummary {
   const toRow = (s: { id: string; code: string; title: string; units: number }, custom: boolean): RowView => {
     const override = custom ? undefined : state.unitOverrides[s.id];
     const gradeText = state.grades[s.id] ?? "";
     const grade = parseGrade(gradeText);
+    const excluded = isExcludedFromQpi(s.code);
     return {
       id: s.id,
       code: s.code,
@@ -74,7 +83,8 @@ export function buildSummary(program: Program, state: ProgramState): QpiSummary 
       custom,
       gradeText,
       grade,
-      points: grade.points,
+      points: excluded ? null : grade.points,
+      excluded,
     };
   };
 
@@ -90,6 +100,7 @@ export function buildSummary(program: Program, state: ProgramState): QpiSummary 
       totalUnits: creditUnits(all),
       completed: !!state.completed[key],
       hasGrades: all.some((r) => r.grade.mark !== ""),
+      hasFailure: anyFailing(all),
     };
   };
 
@@ -121,6 +132,7 @@ export function buildSummary(program: Program, state: ProgramState): QpiSummary 
     cumulative: computeQpi(allRows),
     actual: completedSections.length ? computeQpi(completedSections.flatMap((s) => s.rows)) : null,
     totalUnits: creditUnits(allRows),
+    hasFailure: anyFailing(allRows),
   };
 }
 

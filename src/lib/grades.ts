@@ -19,8 +19,25 @@ export const NEUTRAL_LABELS: Record<string, string> = {
   S: "Satisfactory",
   U: "Unsatisfactory",
   INC: "Incomplete",
-  FD: "Failure due to Absences",
+  FD: "Failure Debarred",
 };
+
+/** Failing marks. Any of these rules out graduation honors and the semester's Dean's or President's List. */
+export const FAILING_MARKS = ["F", "FD"] as const;
+
+export function isFailing(mark: string): boolean {
+  return (FAILING_MARKS as readonly string[]).includes(mark);
+}
+
+/**
+ * Arrupe Social Formation (ASF) and NSTP grades are not included in the QPI computation
+ * (AdDU Academic Policies 17.5), even though the curriculum gives them units.
+ */
+const QPI_EXCLUDED_CODE = /^\s*(ASF|NSTP)\b/i;
+
+export function isExcludedFromQpi(code: string): boolean {
+  return QPI_EXCLUDED_CODE.test(code);
+}
 
 /** Order used by the tap-to-pick grade popover. */
 export const NUMERIC_GRADES = ["A", "B+", "B", "C+", "C", "D", "F", "FD"] as const;
