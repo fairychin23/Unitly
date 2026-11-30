@@ -28,7 +28,7 @@ export function YearSection({ year, actions, precise }: Props) {
         >
           <path d="M7.2 5.2a.75.75 0 0 1 1.06 0l4.27 4.27a.75.75 0 0 1 0 1.06L8.26 14.8a.75.75 0 0 1-1.06-1.06L10.94 10 7.2 6.26a.75.75 0 0 1 0-1.06z" />
         </svg>
-        <h2 className="flex-1 text-lg font-bold text-addu-dark group-hover:text-addu dark:text-white">{year.label}</h2>
+        <h2 className="flex-1 text-lg font-bold text-ink group-hover:text-brand dark:text-white">{year.label}</h2>
         <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
           {formatUnits(year.result.gradedUnits)}/{formatUnits(year.totalUnits)} u
         </span>
@@ -38,7 +38,7 @@ export function YearSection({ year, actions, precise }: Props) {
       </button>
 
       {open && (
-        <div className="mt-2 grid gap-4 lg:grid-cols-2">
+        <div className="mt-2 space-y-4">
           {year.sections.map((s) => (
             <SemesterCard key={s.key} section={s} actions={actions} precise={precise} />
           ))}
