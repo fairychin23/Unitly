@@ -177,7 +177,7 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
               title={row.excluded ? 'ASF and NSTP grades are not included in the QPI' : undefined}
               className="shrink-0 rounded bg-slate-100 px-1.5 py-px text-[10.5px] font-semibold whitespace-nowrap text-ink-muted dark:bg-slate-800 dark:text-slate-400"
             >
-              {row.excluded ? 'not in QPI' : 'non-credit'}
+              {row.excluded ? 'excluded' : 'non-credit'}
             </span>
           )}
         </span>
