@@ -14,7 +14,7 @@ interface Props {
 }
 
 const fieldCls =
-  'rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-addu focus:ring-2 focus:ring-addu/20 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-addu-light';
+  'rounded-md border border-slate-300 bg-paper px-2 text-sm outline-none focus:border-addu focus:ring-2 focus:ring-addu/20 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-addu-light';
 
 function parseUnits(v: string): number | null {
   const n = Number(v);

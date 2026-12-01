@@ -108,7 +108,7 @@ export function SisImportDialog({ programs, current, hasDataFor, onClose, onImpo
               rows={7}
               spellCheck={false}
               placeholder={PLACEHOLDER}
-              className="block w-full resize-y rounded-xl border border-line bg-white px-3 py-2.5 font-mono text-base leading-relaxed text-ink placeholder:text-ink-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none sm:text-xs"
+              className="block w-full resize-y rounded-xl border border-line bg-paper px-3 py-2.5 font-mono text-base leading-relaxed text-ink placeholder:text-ink-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none sm:text-xs"
             />
             {text.trim() && (
               <p
@@ -147,7 +147,7 @@ export function SisImportDialog({ programs, current, hasDataFor, onClose, onImpo
                   id="sis-import-program"
                   value={targetCode ?? ''}
                   onChange={(e) => setPicked(e.target.value || null)}
-                  className="block w-full rounded-lg border border-line bg-white px-3 py-2 text-[14px] text-ink focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none"
+                  className="block w-full rounded-lg border border-line bg-paper px-3 py-2 text-[14px] text-ink focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none"
                 >
                   {!targetCode && <option value="">Pick your program</option>}
                   {ordered.map((p) => {

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { PixelOcean } from '../components/PixelOcean';
 import { BAND_BACKGROUND, Waves } from '../components/Waves';
+import { useIsDark } from '../hooks/useTheme';
 import { useTweenedNumber } from '../hooks/useTweenedNumber';
 
 const steps = [
@@ -24,13 +25,14 @@ const grades = [
 
 export default function Landing() {
   const qpi = useTweenedNumber(3.52, { duration: 1400 });
+  const dark = useIsDark();
 
   return (
     <div className="relative flex min-h-[calc(100dvh-3rem)] flex-col overflow-hidden bg-canvas">
       {/* Pixel sea: blue up top, breaking into dithered spray, with a little boat on the wave */}
       <div className="relative flex flex-1 flex-col">
         <PixelOcean
-          tone="pale"
+          tone={dark ? 'night' : 'pale'}
           boatAt={0.5}
           className="pointer-events-none absolute inset-0 h-full w-full"
         />

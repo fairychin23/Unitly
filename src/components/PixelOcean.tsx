@@ -50,11 +50,19 @@ const PALETTES = {
     hull: '#033ea5',
     sail: '#6f98e0',
   },
+  night: {
+    water: ['#0c1630', '#101d3c', '#14244a'],
+    sprayFaint: 'rgba(63, 126, 240, 0.16)',
+    spray: 'rgba(63, 126, 240, 0.3)',
+    mesh: 'rgba(255, 255, 255, 0.035)',
+    hull: '#78a6f7',
+    sail: '#c5defc',
+  },
 } as const;
 
 interface Props {
   className?: string;
-  /** "deep" for royal-blue water, "pale" for a soft ice-blue wash behind dark text. */
+  /** "deep" royal-blue water, "pale" ice-blue wash behind dark text, "night" for the dark theme. */
   tone?: keyof typeof PALETTES;
   /** Where the boat sails, as a share of the width (0..1). */
   boatAt?: number;

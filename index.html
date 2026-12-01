@@ -5,6 +5,19 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Apply a saved Light/Dark choice before first paint (no white flash in dark mode).
+      (function () {
+        try {
+          var t = localStorage.getItem('unitly:v1:theme');
+          var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#101a2e' : '#ffffff');
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="description"
       content="Unitly — an unofficial QPI calculator and schedule planner for Ateneo de Davao University students."

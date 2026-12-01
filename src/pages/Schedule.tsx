@@ -68,7 +68,9 @@ const PHOTO_PADDING = 24;
  * "Save Image" to Photos); elsewhere it downloads the file.
  */
 async function exportPhoto(node: HTMLElement, name: string) {
-  const blob = await renderPng(node, { padding: PHOTO_PADDING, backgroundColor: '#eef1f6' });
+  // Frame the photo in the page's own background, so it matches the light or dark theme.
+  const backgroundColor = getComputedStyle(document.body).backgroundColor;
+  const blob = await renderPng(node, { padding: PHOTO_PADDING, backgroundColor });
   const isTouch = window.matchMedia('(pointer: coarse)').matches;
   await shareOrDownload(blob, `${name}.png`, { title: 'My schedule', preferShare: isTouch });
 }
@@ -303,7 +305,7 @@ function PasteForm({
         placeholder={
           'Copy your subjects table from the AdDU SIS and paste it here, e.g.\n\nSUBJ. NO   DESCRIPTIVE TITLE   SCHEDULE   UNIT\nCS 3142   ALGORITHMS AND COMPLEXITY   * 10:30A-12:00P C502 MW *   3/3'
         }
-        className="block w-full resize-y rounded-xl border border-line bg-white px-3 py-2.5 font-mono text-base leading-relaxed sm:text-xs text-ink placeholder:text-ink-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+        className="block w-full resize-y rounded-xl border border-line bg-paper px-3 py-2.5 font-mono text-base leading-relaxed sm:text-xs text-ink placeholder:text-ink-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
       />
       <div className="flex flex-wrap items-center gap-3">
         <button

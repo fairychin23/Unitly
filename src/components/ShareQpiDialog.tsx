@@ -99,7 +99,7 @@ export function ShareQpiDialog({ program, summary, precise, onClose }: Props) {
           <div className="mx-auto w-[360px] max-w-full animate-rise overflow-hidden rounded-card shadow-[0_20px_40px_-24px_rgb(2_20_60/0.6)] [animation-delay:90ms]">
             <div
               ref={card}
-              className="relative isolate w-[360px] overflow-hidden px-7 pt-7 pb-6 text-white"
+              className="force-light relative isolate w-[360px] overflow-hidden px-7 pt-7 pb-6 text-white"
               style={{ background: BAND_BACKGROUND }}
             >
               {/* Same waves as the blue title band, sized for the card. */}

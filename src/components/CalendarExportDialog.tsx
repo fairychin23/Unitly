@@ -11,7 +11,7 @@ interface Props {
 }
 
 const dateField =
-  'mt-1 block h-10 w-full rounded-lg border border-line bg-white px-3 text-[14px] text-ink focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none';
+  'mt-1 block h-10 w-full rounded-lg border border-line bg-paper px-3 text-[14px] text-ink focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none';
 
 /** Download the class schedule as a calendar file, with steps for adding it to Google Calendar. */
 export function CalendarExportDialog({ subjects, onClose }: Props) {

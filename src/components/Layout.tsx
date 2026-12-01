@@ -8,11 +8,22 @@ import {
   CalendarDays,
   ChartLine,
   House,
+  Monitor,
+  Moon,
   PanelLeftClose,
   PanelLeftOpen,
   Smartphone,
+  Sun,
 } from 'lucide-react';
 import { SidebarSlotContext } from './sidebarSlot';
+import { useThemePreference, type ThemePreference } from '../hooks/useTheme';
+
+const THEMES: Record<ThemePreference, { label: string; Icon: typeof Sun; next: ThemePreference }> =
+  {
+    system: { label: 'System', Icon: Monitor, next: 'light' },
+    light: { label: 'Light', Icon: Sun, next: 'dark' },
+    dark: { label: 'Dark', Icon: Moon, next: 'system' },
+  };
 
 const navLinks = [
   { to: '/', label: 'Home', short: 'Home', Icon: House, end: true },
@@ -37,6 +48,8 @@ export default function Layout() {
       return !c;
     });
   const { pathname } = useLocation();
+  const [theme, setTheme] = useThemePreference();
+  const ThemeIcon = THEMES[theme].Icon;
   const current = navLinks.find((l) => (l.end ? pathname === l.to : pathname.startsWith(l.to)));
 
   return (
@@ -83,6 +96,18 @@ export default function Layout() {
               <Smartphone aria-hidden className="size-3.5" />
               Saved on this device
             </span>
+            <button
+              type="button"
+              onClick={() => setTheme(THEMES[theme].next)}
+              aria-label={`Theme: ${THEMES[theme].label}. Switch to ${THEMES[THEMES[theme].next].label}`}
+              title={`Theme: ${THEMES[theme].label} (click for ${THEMES[THEMES[theme].next].label})`}
+              className="press ml-auto inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-2.5 text-[12px] font-semibold text-ink-muted transition-colors hover:bg-surface hover:text-ink sm:ml-3"
+            >
+              <span key={theme} className="inline-flex animate-pop">
+                <ThemeIcon aria-hidden className="size-3.5" />
+              </span>
+              {THEMES[theme].label}
+            </button>
           </div>
         </header>
 

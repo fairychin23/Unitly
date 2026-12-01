@@ -97,7 +97,7 @@ export const ProgramSelector = forwardRef<HTMLInputElement, Props>(function Prog
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
           onKeyDown={onKeyDown}
-          className="h-11 w-full rounded-lg border border-line-strong bg-white pr-4 pl-10 text-[14px] font-medium text-ink outline-none placeholder:font-normal placeholder:text-ink-faint focus:border-addu focus:ring-2 focus:ring-addu/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-addu-light dark:focus:ring-addu-light/20"
+          className="h-11 w-full rounded-lg border border-line-strong bg-paper pr-4 pl-10 text-[14px] font-medium text-ink outline-none placeholder:font-normal placeholder:text-ink-faint focus:border-addu focus:ring-2 focus:ring-addu/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-addu-light dark:focus:ring-addu-light/20"
         />
       </div>
 
@@ -105,7 +105,7 @@ export const ProgramSelector = forwardRef<HTMLInputElement, Props>(function Prog
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-40 mt-1.5 max-h-80 w-full overflow-auto rounded-xl bg-white p-1 shadow-pop dark:border-slate-700 dark:bg-slate-900"
+          className="absolute z-40 mt-1.5 max-h-80 w-full overflow-auto rounded-xl bg-paper p-1 shadow-pop dark:border-slate-700 dark:bg-slate-900"
         >
           {results.length === 0 && (
             <li className="px-3 py-3 text-sm text-slate-500">No programs match “{query}”.</li>

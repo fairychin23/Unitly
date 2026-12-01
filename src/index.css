@@ -134,6 +134,339 @@
   --shadow-pop: 0 12px 32px -12px rgb(11 31 75 / 0.25), 0 0 0 1px var(--color-line);
 }
 
+/*
+ * Dark theme. Follows the system setting unless the person picked Light or Dark in the header
+ * (stored as data-theme on <html>, applied before first paint by a script in index.html).
+ * Our tokens get dark values; Tailwind's status/schedule hues (badges, errors, subject colours)
+ * are re-derived from their 500 shade so pastel fills become deep tints and dark text turns light.
+ * Declaring a real dark theme also stops browsers from force-darkening (inverting) the page.
+ */
+:root {
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-navy: #020611;
+    --color-brand: #3f7ef0;
+    --color-brand-hover: #5b92f4;
+    --color-brand-deep: #2a62cf;
+    --color-brand-bright: #78a6f7;
+    --color-brand-soft: #142446;
+    --color-addu: #3f7ef0;
+    --color-addu-dark: #2a62cf;
+    --color-addu-light: #78a6f7;
+    --color-canvas: #0a1120;
+    --color-paper: #101a2e;
+    --color-surface: #15213a;
+    --color-line: #1d2a45;
+    --color-line-strong: #283858;
+    --color-ink: #e7eefa;
+    --color-ink-muted: #a3b3d1;
+    --color-ink-faint: #6e80a3;
+    --color-slate-50: #15213a;
+    --color-slate-100: #1a2742;
+    --color-slate-200: #1d2a45;
+    --color-slate-300: #34466c;
+    --color-slate-400: #6e80a3;
+    --color-slate-500: #8797b6;
+    --color-slate-600: #a3b3d1;
+    --color-slate-700: #c4d0e6;
+    --color-slate-800: #dce5f4;
+    --color-slate-900: #e7eefa;
+    --color-slate-950: #f3f7fd;
+    --color-red-50: color-mix(in oklab, var(--color-red-500) 14%, var(--color-paper));
+    --color-red-100: color-mix(in oklab, var(--color-red-500) 24%, var(--color-paper));
+    --color-red-200: color-mix(in oklab, var(--color-red-500) 38%, var(--color-paper));
+    --color-red-600: color-mix(in oklab, var(--color-red-500) 72%, white);
+    --color-red-700: color-mix(in oklab, var(--color-red-500) 60%, white);
+    --color-red-800: color-mix(in oklab, var(--color-red-500) 46%, white);
+    --color-red-900: color-mix(in oklab, var(--color-red-500) 34%, white);
+    --color-red-950: color-mix(in oklab, var(--color-red-500) 24%, white);
+    --color-amber-50: color-mix(in oklab, var(--color-amber-500) 14%, var(--color-paper));
+    --color-amber-100: color-mix(in oklab, var(--color-amber-500) 24%, var(--color-paper));
+    --color-amber-200: color-mix(in oklab, var(--color-amber-500) 38%, var(--color-paper));
+    --color-amber-600: color-mix(in oklab, var(--color-amber-500) 72%, white);
+    --color-amber-700: color-mix(in oklab, var(--color-amber-500) 60%, white);
+    --color-amber-800: color-mix(in oklab, var(--color-amber-500) 46%, white);
+    --color-amber-900: color-mix(in oklab, var(--color-amber-500) 34%, white);
+    --color-amber-950: color-mix(in oklab, var(--color-amber-500) 24%, white);
+    --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 14%, var(--color-paper));
+    --color-emerald-100: color-mix(in oklab, var(--color-emerald-500) 24%, var(--color-paper));
+    --color-emerald-200: color-mix(in oklab, var(--color-emerald-500) 38%, var(--color-paper));
+    --color-emerald-600: color-mix(in oklab, var(--color-emerald-500) 72%, white);
+    --color-emerald-700: color-mix(in oklab, var(--color-emerald-500) 60%, white);
+    --color-emerald-800: color-mix(in oklab, var(--color-emerald-500) 46%, white);
+    --color-emerald-900: color-mix(in oklab, var(--color-emerald-500) 34%, white);
+    --color-emerald-950: color-mix(in oklab, var(--color-emerald-500) 24%, white);
+    --color-blue-50: color-mix(in oklab, var(--color-blue-500) 14%, var(--color-paper));
+    --color-blue-100: color-mix(in oklab, var(--color-blue-500) 24%, var(--color-paper));
+    --color-blue-200: color-mix(in oklab, var(--color-blue-500) 38%, var(--color-paper));
+    --color-blue-600: color-mix(in oklab, var(--color-blue-500) 72%, white);
+    --color-blue-700: color-mix(in oklab, var(--color-blue-500) 60%, white);
+    --color-blue-800: color-mix(in oklab, var(--color-blue-500) 46%, white);
+    --color-blue-900: color-mix(in oklab, var(--color-blue-500) 34%, white);
+    --color-blue-950: color-mix(in oklab, var(--color-blue-500) 24%, white);
+    --color-cyan-50: color-mix(in oklab, var(--color-cyan-500) 14%, var(--color-paper));
+    --color-cyan-100: color-mix(in oklab, var(--color-cyan-500) 24%, var(--color-paper));
+    --color-cyan-200: color-mix(in oklab, var(--color-cyan-500) 38%, var(--color-paper));
+    --color-cyan-600: color-mix(in oklab, var(--color-cyan-500) 72%, white);
+    --color-cyan-700: color-mix(in oklab, var(--color-cyan-500) 60%, white);
+    --color-cyan-800: color-mix(in oklab, var(--color-cyan-500) 46%, white);
+    --color-cyan-900: color-mix(in oklab, var(--color-cyan-500) 34%, white);
+    --color-cyan-950: color-mix(in oklab, var(--color-cyan-500) 24%, white);
+    --color-lime-50: color-mix(in oklab, var(--color-lime-500) 14%, var(--color-paper));
+    --color-lime-100: color-mix(in oklab, var(--color-lime-500) 24%, var(--color-paper));
+    --color-lime-200: color-mix(in oklab, var(--color-lime-500) 38%, var(--color-paper));
+    --color-lime-600: color-mix(in oklab, var(--color-lime-500) 72%, white);
+    --color-lime-700: color-mix(in oklab, var(--color-lime-500) 60%, white);
+    --color-lime-800: color-mix(in oklab, var(--color-lime-500) 46%, white);
+    --color-lime-900: color-mix(in oklab, var(--color-lime-500) 34%, white);
+    --color-lime-950: color-mix(in oklab, var(--color-lime-500) 24%, white);
+    --color-orange-50: color-mix(in oklab, var(--color-orange-500) 14%, var(--color-paper));
+    --color-orange-100: color-mix(in oklab, var(--color-orange-500) 24%, var(--color-paper));
+    --color-orange-200: color-mix(in oklab, var(--color-orange-500) 38%, var(--color-paper));
+    --color-orange-600: color-mix(in oklab, var(--color-orange-500) 72%, white);
+    --color-orange-700: color-mix(in oklab, var(--color-orange-500) 60%, white);
+    --color-orange-800: color-mix(in oklab, var(--color-orange-500) 46%, white);
+    --color-orange-900: color-mix(in oklab, var(--color-orange-500) 34%, white);
+    --color-orange-950: color-mix(in oklab, var(--color-orange-500) 24%, white);
+    --color-rose-50: color-mix(in oklab, var(--color-rose-500) 14%, var(--color-paper));
+    --color-rose-100: color-mix(in oklab, var(--color-rose-500) 24%, var(--color-paper));
+    --color-rose-200: color-mix(in oklab, var(--color-rose-500) 38%, var(--color-paper));
+    --color-rose-600: color-mix(in oklab, var(--color-rose-500) 72%, white);
+    --color-rose-700: color-mix(in oklab, var(--color-rose-500) 60%, white);
+    --color-rose-800: color-mix(in oklab, var(--color-rose-500) 46%, white);
+    --color-rose-900: color-mix(in oklab, var(--color-rose-500) 34%, white);
+    --color-rose-950: color-mix(in oklab, var(--color-rose-500) 24%, white);
+    --color-violet-50: color-mix(in oklab, var(--color-violet-500) 14%, var(--color-paper));
+    --color-violet-100: color-mix(in oklab, var(--color-violet-500) 24%, var(--color-paper));
+    --color-violet-200: color-mix(in oklab, var(--color-violet-500) 38%, var(--color-paper));
+    --color-violet-600: color-mix(in oklab, var(--color-violet-500) 72%, white);
+    --color-violet-700: color-mix(in oklab, var(--color-violet-500) 60%, white);
+    --color-violet-800: color-mix(in oklab, var(--color-violet-500) 46%, white);
+    --color-violet-900: color-mix(in oklab, var(--color-violet-500) 34%, white);
+    --color-violet-950: color-mix(in oklab, var(--color-violet-500) 24%, white);
+    --shadow-raise: 0 1px 2px rgb(0 0 0 / 0.45);
+    --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.65), 0 0 0 1px var(--color-line);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+    --color-navy: #020611;
+  --color-brand: #3f7ef0;
+  --color-brand-hover: #5b92f4;
+  --color-brand-deep: #2a62cf;
+  --color-brand-bright: #78a6f7;
+  --color-brand-soft: #142446;
+  --color-addu: #3f7ef0;
+  --color-addu-dark: #2a62cf;
+  --color-addu-light: #78a6f7;
+  --color-canvas: #0a1120;
+  --color-paper: #101a2e;
+  --color-surface: #15213a;
+  --color-line: #1d2a45;
+  --color-line-strong: #283858;
+  --color-ink: #e7eefa;
+  --color-ink-muted: #a3b3d1;
+  --color-ink-faint: #6e80a3;
+  --color-slate-50: #15213a;
+  --color-slate-100: #1a2742;
+  --color-slate-200: #1d2a45;
+  --color-slate-300: #34466c;
+  --color-slate-400: #6e80a3;
+  --color-slate-500: #8797b6;
+  --color-slate-600: #a3b3d1;
+  --color-slate-700: #c4d0e6;
+  --color-slate-800: #dce5f4;
+  --color-slate-900: #e7eefa;
+  --color-slate-950: #f3f7fd;
+  --color-red-50: color-mix(in oklab, var(--color-red-500) 14%, var(--color-paper));
+  --color-red-100: color-mix(in oklab, var(--color-red-500) 24%, var(--color-paper));
+  --color-red-200: color-mix(in oklab, var(--color-red-500) 38%, var(--color-paper));
+  --color-red-600: color-mix(in oklab, var(--color-red-500) 72%, white);
+  --color-red-700: color-mix(in oklab, var(--color-red-500) 60%, white);
+  --color-red-800: color-mix(in oklab, var(--color-red-500) 46%, white);
+  --color-red-900: color-mix(in oklab, var(--color-red-500) 34%, white);
+  --color-red-950: color-mix(in oklab, var(--color-red-500) 24%, white);
+  --color-amber-50: color-mix(in oklab, var(--color-amber-500) 14%, var(--color-paper));
+  --color-amber-100: color-mix(in oklab, var(--color-amber-500) 24%, var(--color-paper));
+  --color-amber-200: color-mix(in oklab, var(--color-amber-500) 38%, var(--color-paper));
+  --color-amber-600: color-mix(in oklab, var(--color-amber-500) 72%, white);
+  --color-amber-700: color-mix(in oklab, var(--color-amber-500) 60%, white);
+  --color-amber-800: color-mix(in oklab, var(--color-amber-500) 46%, white);
+  --color-amber-900: color-mix(in oklab, var(--color-amber-500) 34%, white);
+  --color-amber-950: color-mix(in oklab, var(--color-amber-500) 24%, white);
+  --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 14%, var(--color-paper));
+  --color-emerald-100: color-mix(in oklab, var(--color-emerald-500) 24%, var(--color-paper));
+  --color-emerald-200: color-mix(in oklab, var(--color-emerald-500) 38%, var(--color-paper));
+  --color-emerald-600: color-mix(in oklab, var(--color-emerald-500) 72%, white);
+  --color-emerald-700: color-mix(in oklab, var(--color-emerald-500) 60%, white);
+  --color-emerald-800: color-mix(in oklab, var(--color-emerald-500) 46%, white);
+  --color-emerald-900: color-mix(in oklab, var(--color-emerald-500) 34%, white);
+  --color-emerald-950: color-mix(in oklab, var(--color-emerald-500) 24%, white);
+  --color-blue-50: color-mix(in oklab, var(--color-blue-500) 14%, var(--color-paper));
+  --color-blue-100: color-mix(in oklab, var(--color-blue-500) 24%, var(--color-paper));
+  --color-blue-200: color-mix(in oklab, var(--color-blue-500) 38%, var(--color-paper));
+  --color-blue-600: color-mix(in oklab, var(--color-blue-500) 72%, white);
+  --color-blue-700: color-mix(in oklab, var(--color-blue-500) 60%, white);
+  --color-blue-800: color-mix(in oklab, var(--color-blue-500) 46%, white);
+  --color-blue-900: color-mix(in oklab, var(--color-blue-500) 34%, white);
+  --color-blue-950: color-mix(in oklab, var(--color-blue-500) 24%, white);
+  --color-cyan-50: color-mix(in oklab, var(--color-cyan-500) 14%, var(--color-paper));
+  --color-cyan-100: color-mix(in oklab, var(--color-cyan-500) 24%, var(--color-paper));
+  --color-cyan-200: color-mix(in oklab, var(--color-cyan-500) 38%, var(--color-paper));
+  --color-cyan-600: color-mix(in oklab, var(--color-cyan-500) 72%, white);
+  --color-cyan-700: color-mix(in oklab, var(--color-cyan-500) 60%, white);
+  --color-cyan-800: color-mix(in oklab, var(--color-cyan-500) 46%, white);
+  --color-cyan-900: color-mix(in oklab, var(--color-cyan-500) 34%, white);
+  --color-cyan-950: color-mix(in oklab, var(--color-cyan-500) 24%, white);
+  --color-lime-50: color-mix(in oklab, var(--color-lime-500) 14%, var(--color-paper));
+  --color-lime-100: color-mix(in oklab, var(--color-lime-500) 24%, var(--color-paper));
+  --color-lime-200: color-mix(in oklab, var(--color-lime-500) 38%, var(--color-paper));
+  --color-lime-600: color-mix(in oklab, var(--color-lime-500) 72%, white);
+  --color-lime-700: color-mix(in oklab, var(--color-lime-500) 60%, white);
+  --color-lime-800: color-mix(in oklab, var(--color-lime-500) 46%, white);
+  --color-lime-900: color-mix(in oklab, var(--color-lime-500) 34%, white);
+  --color-lime-950: color-mix(in oklab, var(--color-lime-500) 24%, white);
+  --color-orange-50: color-mix(in oklab, var(--color-orange-500) 14%, var(--color-paper));
+  --color-orange-100: color-mix(in oklab, var(--color-orange-500) 24%, var(--color-paper));
+  --color-orange-200: color-mix(in oklab, var(--color-orange-500) 38%, var(--color-paper));
+  --color-orange-600: color-mix(in oklab, var(--color-orange-500) 72%, white);
+  --color-orange-700: color-mix(in oklab, var(--color-orange-500) 60%, white);
+  --color-orange-800: color-mix(in oklab, var(--color-orange-500) 46%, white);
+  --color-orange-900: color-mix(in oklab, var(--color-orange-500) 34%, white);
+  --color-orange-950: color-mix(in oklab, var(--color-orange-500) 24%, white);
+  --color-rose-50: color-mix(in oklab, var(--color-rose-500) 14%, var(--color-paper));
+  --color-rose-100: color-mix(in oklab, var(--color-rose-500) 24%, var(--color-paper));
+  --color-rose-200: color-mix(in oklab, var(--color-rose-500) 38%, var(--color-paper));
+  --color-rose-600: color-mix(in oklab, var(--color-rose-500) 72%, white);
+  --color-rose-700: color-mix(in oklab, var(--color-rose-500) 60%, white);
+  --color-rose-800: color-mix(in oklab, var(--color-rose-500) 46%, white);
+  --color-rose-900: color-mix(in oklab, var(--color-rose-500) 34%, white);
+  --color-rose-950: color-mix(in oklab, var(--color-rose-500) 24%, white);
+  --color-violet-50: color-mix(in oklab, var(--color-violet-500) 14%, var(--color-paper));
+  --color-violet-100: color-mix(in oklab, var(--color-violet-500) 24%, var(--color-paper));
+  --color-violet-200: color-mix(in oklab, var(--color-violet-500) 38%, var(--color-paper));
+  --color-violet-600: color-mix(in oklab, var(--color-violet-500) 72%, white);
+  --color-violet-700: color-mix(in oklab, var(--color-violet-500) 60%, white);
+  --color-violet-800: color-mix(in oklab, var(--color-violet-500) 46%, white);
+  --color-violet-900: color-mix(in oklab, var(--color-violet-500) 34%, white);
+  --color-violet-950: color-mix(in oklab, var(--color-violet-500) 24%, white);
+  --shadow-raise: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.65), 0 0 0 1px var(--color-line);
+  color-scheme: dark;
+}
+
+/*
+ * Pins a subtree to the light palette in either theme. Used on share-image cards so a PNG
+ * made in dark mode looks exactly like one made in light mode.
+ */
+.force-light {
+  --color-navy: #0b1f4b;
+  --color-brand: #033ea5;
+  --color-brand-hover: #02338a;
+  --color-brand-deep: #022b75;
+  --color-brand-bright: #3069c4;
+  --color-brand-soft: #e3eefc;
+  --color-addu: #033ea5;
+  --color-addu-dark: #022b75;
+  --color-addu-light: #3069c4;
+  --color-canvas: #f5f8fd;
+  --color-paper: #ffffff;
+  --color-surface: #f3f7fd;
+  --color-line: #e6edf7;
+  --color-line-strong: #d6e4f5;
+  --color-ink: #0b1f4b;
+  --color-ink-muted: #5b6b8c;
+  --color-ink-faint: #9aa8c2;
+  --color-slate-50: #f3f8fe;
+  --color-slate-100: #e8f0fb;
+  --color-slate-200: #d6e4f5;
+  --color-slate-300: #bfcfe6;
+  --color-slate-400: #8c9cba;
+  --color-slate-500: #66779b;
+  --color-slate-600: #4f5f80;
+  --color-slate-700: #364670;
+  --color-slate-800: #1f2f5a;
+  --color-slate-900: #0b1f4b;
+  --color-slate-950: #071535;
+  --color-red-50: oklch(97.1% 0.013 17.38);
+  --color-red-100: oklch(93.6% 0.032 17.717);
+  --color-red-200: oklch(88.5% 0.062 18.334);
+  --color-red-600: oklch(57.7% 0.245 27.325);
+  --color-red-700: oklch(50.5% 0.213 27.518);
+  --color-red-800: oklch(44.4% 0.177 26.899);
+  --color-red-900: oklch(39.6% 0.141 25.723);
+  --color-red-950: oklch(25.8% 0.092 26.042);
+  --color-amber-50: oklch(98.7% 0.022 95.277);
+  --color-amber-100: oklch(96.2% 0.059 95.617);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-amber-600: oklch(66.6% 0.179 58.318);
+  --color-amber-700: oklch(55.5% 0.163 48.998);
+  --color-amber-800: oklch(47.3% 0.137 46.201);
+  --color-amber-900: oklch(41.4% 0.112 45.904);
+  --color-amber-950: oklch(27.9% 0.077 45.635);
+  --color-emerald-50: oklch(97.9% 0.021 166.113);
+  --color-emerald-100: oklch(95% 0.052 163.051);
+  --color-emerald-200: oklch(90.5% 0.093 164.15);
+  --color-emerald-600: oklch(59.6% 0.145 163.225);
+  --color-emerald-700: oklch(50.8% 0.118 165.612);
+  --color-emerald-800: oklch(43.2% 0.095 166.913);
+  --color-emerald-900: oklch(37.8% 0.077 168.94);
+  --color-emerald-950: oklch(26.2% 0.051 172.552);
+  --color-blue-50: oklch(97% 0.014 254.604);
+  --color-blue-100: oklch(93.2% 0.032 255.585);
+  --color-blue-200: oklch(88.2% 0.059 254.128);
+  --color-blue-600: oklch(54.6% 0.245 262.881);
+  --color-blue-700: oklch(48.8% 0.243 264.376);
+  --color-blue-800: oklch(42.4% 0.199 265.638);
+  --color-blue-900: oklch(37.9% 0.146 265.522);
+  --color-blue-950: oklch(28.2% 0.091 267.935);
+  --color-cyan-50: oklch(98.4% 0.019 200.873);
+  --color-cyan-100: oklch(95.6% 0.045 203.388);
+  --color-cyan-200: oklch(91.7% 0.08 205.041);
+  --color-cyan-600: oklch(60.9% 0.126 221.723);
+  --color-cyan-700: oklch(52% 0.105 223.128);
+  --color-cyan-800: oklch(45% 0.085 224.283);
+  --color-cyan-900: oklch(39.8% 0.07 227.392);
+  --color-cyan-950: oklch(30.2% 0.056 229.695);
+  --color-lime-50: oklch(98.6% 0.031 120.757);
+  --color-lime-100: oklch(96.7% 0.067 122.328);
+  --color-lime-200: oklch(93.8% 0.127 124.321);
+  --color-lime-600: oklch(64.8% 0.2 131.684);
+  --color-lime-700: oklch(53.2% 0.157 131.589);
+  --color-lime-800: oklch(45.3% 0.124 130.933);
+  --color-lime-900: oklch(40.5% 0.101 131.063);
+  --color-lime-950: oklch(27.4% 0.072 132.109);
+  --color-orange-50: oklch(98% 0.016 73.684);
+  --color-orange-100: oklch(95.4% 0.038 75.164);
+  --color-orange-200: oklch(90.1% 0.076 70.697);
+  --color-orange-600: oklch(64.6% 0.222 41.116);
+  --color-orange-700: oklch(55.3% 0.195 38.402);
+  --color-orange-800: oklch(47% 0.157 37.304);
+  --color-orange-900: oklch(40.8% 0.123 38.172);
+  --color-orange-950: oklch(26.6% 0.079 36.259);
+  --color-rose-50: oklch(96.9% 0.015 12.422);
+  --color-rose-100: oklch(94.1% 0.03 12.58);
+  --color-rose-200: oklch(89.2% 0.058 10.001);
+  --color-rose-600: oklch(58.6% 0.253 17.585);
+  --color-rose-700: oklch(51.4% 0.222 16.935);
+  --color-rose-800: oklch(45.5% 0.188 13.697);
+  --color-rose-900: oklch(41% 0.159 10.272);
+  --color-rose-950: oklch(27.1% 0.105 12.094);
+  --color-violet-50: oklch(96.9% 0.016 293.756);
+  --color-violet-100: oklch(94.3% 0.029 294.588);
+  --color-violet-200: oklch(89.4% 0.057 293.283);
+  --color-violet-600: oklch(54.1% 0.281 293.009);
+  --color-violet-700: oklch(49.1% 0.27 292.581);
+  --color-violet-800: oklch(43.2% 0.232 292.759);
+  --color-violet-900: oklch(38% 0.189 293.745);
+  --color-violet-950: oklch(28.3% 0.141 291.089);
+  --shadow-raise: 0 1px 2px rgb(11 31 75 / 0.08);
+  --shadow-pop: 0 12px 32px -12px rgb(11 31 75 / 0.25), 0 0 0 1px var(--color-line);
+  color-scheme: light;
+}
+
 @layer components {
   /*
    * Title band from the earlier Unitly design: logo royal blue shading to deep blue, a soft
@@ -147,7 +480,18 @@
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 320' preserveAspectRatio='xMaxYMax slice'%3E%3Cpath d='M640 320C780 150 960 70 1200 40V320Z' fill='%23ffffff' fill-opacity='.06'/%3E%3Cpath d='M800 320C900 200 1040 150 1200 140V320Z' fill='%23c5defc' fill-opacity='.13'/%3E%3Cpath d='M960 320C1030 260 1110 236 1200 232V320Z' fill='%23d8eafb' fill-opacity='.16'/%3E%3Cpath d='M780 320C900 210 1040 160 1200 120' fill='none' stroke='%23d8eafb' stroke-opacity='.3' stroke-width='1.5'/%3E%3C/svg%3E")
         right bottom / cover no-repeat,
       radial-gradient(60% 120% at 0% 0%, rgb(48 105 196 / 0.55), transparent 70%),
-      linear-gradient(180deg, var(--color-brand) 0%, var(--color-brand-deep) 100%);
+      linear-gradient(180deg, var(--band-top, #033ea5) 0%, var(--band-bottom, #022b75) 100%);
+  }
+  /* In dark mode the band sits a shade deeper so it doesn't glare against the dark page. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .title-band {
+      --band-top: #0a378f;
+      --band-bottom: #051a4a;
+    }
+  }
+  :root[data-theme='dark'] .title-band {
+    --band-top: #0a378f;
+    --band-bottom: #051a4a;
   }
   /* Small-caps section label: "CUMULATIVE QPI", "FIRST SEMESTER". */
   .eyebrow {

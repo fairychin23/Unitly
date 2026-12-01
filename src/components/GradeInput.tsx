@@ -77,7 +77,7 @@ export function GradeInput({ value, onChange, label }: Props) {
             focusSibling(e.currentTarget, -1);
           }
         }}
-        className={`h-8 w-11 rounded-l-md border bg-white text-center text-[13px] font-bold uppercase outline-none focus:z-10 focus:ring-2 dark:bg-slate-900 ${
+        className={`h-8 w-11 rounded-l-md border bg-paper text-center text-[13px] font-bold uppercase outline-none focus:z-10 focus:ring-2 dark:bg-slate-900 ${
           !parsed.valid
             ? 'border-red-500 text-red-600 ring-red-500/20 focus:ring-red-500/25 dark:text-red-400'
             : neutral
@@ -100,7 +100,7 @@ export function GradeInput({ value, onChange, label }: Props) {
       {open && (
         <div
           role="menu"
-          className="absolute top-9 right-0 z-30 w-60 rounded-xl bg-white p-2 shadow-pop dark:border-slate-700 dark:bg-slate-900"
+          className="absolute top-9 right-0 z-30 w-60 rounded-xl bg-paper p-2 shadow-pop dark:border-slate-700 dark:bg-slate-900"
         >
           <div className="grid grid-cols-4 gap-1.5">
             {NUMERIC_GRADES.map((g) => (

@@ -56,13 +56,13 @@ function NumField({
         const n = Number(v);
         onChange(v === '' || !Number.isFinite(n) ? null : n);
       }}
-      className={`h-8 rounded-md border border-line-strong bg-white px-2 text-right text-[13px] font-semibold tabular-nums outline-none placeholder:font-normal placeholder:text-ink-faint focus:border-addu focus:ring-2 focus:ring-addu/20 ${className}`}
+      className={`h-8 rounded-md border border-line-strong bg-paper px-2 text-right text-[13px] font-semibold tabular-nums outline-none placeholder:font-normal placeholder:text-ink-faint focus:border-addu focus:ring-2 focus:ring-addu/20 ${className}`}
     />
   );
 }
 
 const textField =
-  'h-8 min-w-0 rounded-md border border-transparent bg-transparent px-2 text-[13px] outline-none placeholder:text-ink-faint hover:border-line focus:border-addu focus:bg-white focus:ring-2 focus:ring-addu/20';
+  'h-8 min-w-0 rounded-md border border-transparent bg-transparent px-2 text-[13px] outline-none placeholder:text-ink-faint hover:border-line focus:border-addu focus:bg-paper focus:ring-2 focus:ring-addu/20';
 
 export default function GradeCalculator() {
   const [state, setState] = useState<GradeCalcState>(loadState);
@@ -375,7 +375,7 @@ export default function GradeCalculator() {
                       aria-label="Term name"
                       value={t.name}
                       onChange={(e) => updateTerm(t.id, { name: e.target.value })}
-                      className="h-8 min-w-0 flex-1 rounded-md border border-line-strong bg-white px-2 font-semibold outline-none focus:border-addu focus:ring-2 focus:ring-addu/20"
+                      className="h-8 min-w-0 flex-1 rounded-md border border-line-strong bg-paper px-2 font-semibold outline-none focus:border-addu focus:ring-2 focus:ring-addu/20"
                     />
                     <NumField
                       label={`${t.name} weight`}

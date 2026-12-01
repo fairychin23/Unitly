@@ -33,7 +33,55 @@ function loadState(): SemesterState {
 }
 
 const field =
-  'h-9 min-w-0 rounded-md border border-transparent bg-transparent px-2 text-[13.5px] outline-none placeholder:text-ink-faint hover:border-line focus:border-addu focus:bg-white focus:ring-2 focus:ring-addu/20';
+  'h-9 min-w-0 rounded-md border border-transparent bg-transparent px-2 text-[13.5px] outline-none placeholder:text-ink-faint hover:border-line focus:border-addu focus:bg-paper focus:ring-2 focus:ring-addu/20';
+
+/**
+ * Units box that can be cleared while typing: it keeps its own text and only reports valid
+ * numbers. Left empty (or invalid), it goes back to the last good value on blur.
+ */
+function UnitsField({
+  value,
+  label,
+  onChange,
+}: {
+  value: number;
+  label: string;
+  onChange: (units: number) => void;
+}) {
+  const [draft, setDraft] = useState(String(value));
+  const [synced, setSynced] = useState(value);
+  // Pick up changes made elsewhere (imports, Start over) without fighting the person typing.
+  if (value !== synced) {
+    setSynced(value);
+    setDraft(String(value));
+  }
+  const parse = (t: string) => {
+    const n = Number(t);
+    return t.trim() !== '' && Number.isFinite(n) && n >= 0 && n <= 30 ? n : null;
+  };
+  return (
+    <input
+      type="text"
+      inputMode="decimal"
+      aria-label={label}
+      value={draft}
+      onChange={(e) => {
+        const t = e.target.value.replace(/[^\d.]/g, '');
+        setDraft(t);
+        const n = parse(t);
+        if (n !== null && n !== value) {
+          setSynced(n);
+          onChange(n);
+        }
+      }}
+      onFocus={(e) => e.target.select()}
+      onBlur={() => {
+        if (parse(draft) === null) setDraft(String(value));
+      }}
+      className={`${field} w-14 text-center font-semibold text-ink tabular-nums`}
+    />
+  );
+}
 
 /** Quick QPI for one semester: list this term's subjects, pick grades, share the result. */
 export default function SemesterCalculator() {
@@ -212,19 +260,10 @@ export default function SemesterCalculator() {
                       </span>
                     )}
                   </div>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min="0"
-                    step="0.5"
-                    aria-label={`Units for ${r.code || `subject ${i + 1}`}`}
+                  <UnitsField
                     value={r.units}
-                    onChange={(e) => {
-                      const n = Number(e.target.value);
-                      if (e.target.value !== '' && Number.isFinite(n) && n >= 0 && n <= 30)
-                        update(r.id, { units: n });
-                    }}
-                    className={`${field} w-14 text-center font-semibold text-ink tabular-nums`}
+                    label={`Units for ${r.code || `subject ${i + 1}`}`}
+                    onChange={(units) => update(r.id, { units })}
                   />
                   <GradeInput
                     value={r.grade}
