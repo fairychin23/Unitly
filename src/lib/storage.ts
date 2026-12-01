@@ -37,6 +37,7 @@ export const KEYS = {
   lastProgram: `${PREFIX}last-program`,
   theme: `${PREFIX}theme`,
   sidebarCollapsed: `${PREFIX}sidebar-collapsed`,
+  gradeCalc: `${PREFIX}grade-calculator`,
   program: (code: string) => `${PREFIX}program:${code}`,
 };
 

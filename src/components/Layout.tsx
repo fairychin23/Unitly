@@ -1,12 +1,21 @@
 import { useMemo, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { KEYS, readItem, writeItem } from '../lib/storage';
-import { BookIcon, CalendarIcon, ChartIcon, DeviceIcon, HomeIcon, SidebarIcon } from './icons';
+import {
+  BookIcon,
+  CalculatorIcon,
+  CalendarIcon,
+  ChartIcon,
+  DeviceIcon,
+  HomeIcon,
+  SidebarIcon,
+} from './icons';
 import { SidebarSlotContext } from './sidebarSlot';
 
 const navLinks = [
   { to: '/', label: 'Home', short: 'Home', Icon: HomeIcon, end: true },
   { to: '/calculator', label: 'QPI calculator', short: 'QPI', Icon: ChartIcon, end: false },
+  { to: '/grades', label: 'Grade calculator', short: 'Grades', Icon: CalculatorIcon, end: false },
   { to: '/schedule', label: 'Schedule', short: 'Schedule', Icon: CalendarIcon, end: false },
   { to: '/how-it-works', label: 'About QPI', short: 'About', Icon: BookIcon, end: false },
 ];
@@ -112,7 +121,7 @@ export default function Layout() {
 
         <nav
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
         >
           {navLinks.map(({ to, short, Icon, end }) => (
             <NavLink

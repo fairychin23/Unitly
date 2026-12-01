@@ -43,6 +43,13 @@ export const SearchIcon = ({ className = 'size-4' }: IconProps) => (
   </svg>
 );
 
+export const CalculatorIcon = ({ className = 'size-4' }: IconProps) => (
+  <svg {...base} className={className}>
+    <rect x="5" y="3" width="14" height="18" rx="2.5" />
+    <path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5" />
+  </svg>
+);
+
 export const SidebarIcon = ({ className = 'size-4' }: IconProps) => (
   <svg {...base} className={className}>
     <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
