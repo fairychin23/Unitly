@@ -60,7 +60,13 @@ export default function Layout() {
               to="/"
               className="flex shrink-0 items-center gap-2 text-[15px] font-extrabold tracking-tight text-ink"
             >
-              <img src="/logo.png" alt="" width={24} height={24} className="size-6 rounded-[22%]" />
+              <img
+                src={`${import.meta.env.BASE_URL}logo.png`}
+                alt=""
+                width={24}
+                height={24}
+                className="size-6 rounded-[22%]"
+              />
               <span>
                 Unit<span className="text-brand">ly</span>
               </span>
@@ -115,7 +121,10 @@ export default function Layout() {
 
           {/* Home is fully blue edge to edge, so it carries its own bottom space and disclaimer. */}
           <main className={`min-w-0 ${pathname === '/' ? '' : 'pb-20 lg:pb-0'}`}>
-            <Outlet />
+            {/* Each page settles in when you navigate to it. */}
+            <div key={pathname} className="animate-page-in">
+              <Outlet />
+            </div>
             {pathname !== '/' && (
               <p className="px-4 pt-2 pb-6 text-center text-[11.5px] text-ink-faint lg:hidden">
                 Unofficial student project. Not affiliated with Ateneo de Davao University.

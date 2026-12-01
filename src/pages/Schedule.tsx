@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { toBlob } from 'html-to-image';
+import { renderPng, shareOrDownload } from '../lib/shareImage';
 import Card from '../components/Card';
 import { Page } from '../components/PageHeader';
 import {
@@ -67,37 +67,9 @@ const PHOTO_PADDING = 24;
  * "Save Image" to Photos); elsewhere it downloads the file.
  */
 async function exportPhoto(node: HTMLElement, name: string) {
-  const blob = await toBlob(node, {
-    pixelRatio: Math.min(3, Math.max(2, window.devicePixelRatio)),
-    backgroundColor: '#eef1f6',
-    width: node.offsetWidth + PHOTO_PADDING * 2,
-    height: node.offsetHeight + PHOTO_PADDING * 2,
-    style: { padding: `${PHOTO_PADDING}px`, margin: '0' },
-    // Leave out interactive bits like the day picker.
-    filter: (el) => !(el instanceof HTMLElement && el.dataset.photoIgnore !== undefined),
-  });
-  if (!blob) throw new Error('Image export returned nothing');
-
-  const file = new File([blob], `${name}.png`, { type: 'image/png' });
+  const blob = await renderPng(node, { padding: PHOTO_PADDING, backgroundColor: '#eef1f6' });
   const isTouch = window.matchMedia('(pointer: coarse)').matches;
-  if (isTouch && navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file], title: 'My schedule' });
-      return;
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') throw err;
-      // Share sheet unavailable: fall through to a normal download.
-    }
-  }
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = file.name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  await shareOrDownload(blob, `${name}.png`, { title: 'My schedule', preferShare: isTouch });
 }
 
 function prefersWeek() {

@@ -34,6 +34,14 @@ file shape matches `src/types/curriculum.ts`.
 - Honors: Summa ≥ 3.85, Magna ≥ 3.65, Cum Laude ≥ 3.45; Dean's List ≥ 3.35 per semester. These live in
   `src/lib/qpi.ts` — **verify against the current AdDU Student Handbook**.
 
+## Import from SIS
+
+Copy the Curriculum / Grades table from the AdDU SIS (YEAR LEVEL … REMARKS) and paste it into **Import from SIS**
+(on the program picker, or under "Your data"). Unitly guesses the program from the subject codes, then rebuilds the
+plan to match the SIS: subjects in the same semester of the loaded curriculum are reused, the rest are added as custom
+subjects, curriculum subjects missing from the SIS are hidden (restorable), and semesters with grades are marked
+Completed. Parsing lives in `src/lib/sisImport.ts`.
+
 ## What-if mode
 
 Grades in any semester count toward the QPI. Tick **Completed** on the semesters you've actually finished: the header

@@ -12,6 +12,8 @@ export interface RowView {
   baseUnits: number;
   overridden: boolean;
   custom: boolean;
+  /** Custom subject that came from an SIS import; rendered like a curriculum subject. */
+  imported: boolean;
   gradeText: string;
   grade: ParsedGrade;
   /** Grade points that count toward QPI; null when blank, neutral, or the subject is excluded. */
@@ -70,8 +72,12 @@ const creditUnits = (rows: RowView[]) => rows.reduce((t, r) => t + (r.units > 0 
 const anyFailing = (rows: RowView[]) => rows.some((r) => isFailing(r.grade.mark));
 
 export function buildSummary(program: Program, state: ProgramState): QpiSummary {
-  const toRow = (s: { id: string; code: string; title: string; units: number }, custom: boolean): RowView => {
-    const override = custom ? undefined : state.unitOverrides[s.id];
+  const toRow = (
+    s: { id: string; code: string; title: string; units: number; imported?: true },
+    custom: boolean,
+  ): RowView => {
+    const imported = custom && s.imported === true;
+    const override = custom && !imported ? undefined : state.unitOverrides[s.id];
     const gradeText = state.grades[s.id] ?? "";
     const grade = parseGrade(gradeText);
     const excluded = isExcludedFromQpi(s.code);
@@ -83,6 +89,7 @@ export function buildSummary(program: Program, state: ProgramState): QpiSummary 
       baseUnits: s.units,
       overridden: override !== undefined && override !== s.units,
       custom,
+      imported,
       gradeText,
       grade,
       points: excluded ? null : grade.points,

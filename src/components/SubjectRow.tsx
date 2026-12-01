@@ -119,7 +119,7 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
   const nonCredit = row.units === 0;
   const gradeLabel = row.code || row.title || 'custom subject';
 
-  if (row.custom) {
+  if (row.custom && !row.imported) {
     return (
       <li className="flex flex-wrap items-center gap-2 border-b border-line bg-brand-soft/40 px-3 py-2 last:border-b-0 sm:flex-nowrap sm:px-4 dark:bg-addu-light/[0.04]">
         <input
@@ -190,7 +190,9 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
       />
       <RemoveButton
         label={gradeLabel}
-        onClick={() => actions.removeSubject(row.id)}
+        onClick={() =>
+          row.custom ? actions.removeCustom(section, row.id) : actions.removeSubject(row.id)
+        }
         className="-ml-1 sm:opacity-0 sm:group-hover:opacity-100"
       />
     </li>

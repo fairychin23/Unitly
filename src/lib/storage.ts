@@ -3,6 +3,8 @@ export interface CustomSubject {
   code: string;
   title: string;
   units: number;
+  /** Came from an SIS import: shown like a curriculum subject instead of as editable fields. */
+  imported?: true;
 }
 
 /** Everything a student enters for one program. Section keys look like "1-2" (year-semester) or "other". */
@@ -86,7 +88,9 @@ export function sanitizeState(v: unknown): ProgramState | null {
           isObj(s) && typeof s.id === "string" && typeof s.code === "string" && typeof s.title === "string" &&
           typeof s.units === "number" && Number.isFinite(s.units) && s.units >= 0,
       );
-      if (clean.length) out.custom[k] = clean.map(({ id, code, title, units }) => ({ id, code, title, units }));
+      if (clean.length) out.custom[k] = clean.map(({ id, code, title, units, imported }) =>
+          imported === true ? { id, code, title, units, imported } : { id, code, title, units },
+        );
     }
 
   return out;

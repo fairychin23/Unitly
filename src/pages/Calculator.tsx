@@ -3,6 +3,9 @@ import { ProgramSelector } from '../components/ProgramSelector';
 import { QpiSummary } from '../components/QpiSummary';
 import { TitleBand } from '../components/PageHeader';
 import { SemesterCard } from '../components/SemesterCard';
+import { SisImportDialog } from '../components/SisImportDialog';
+import { ShareQpiDialog } from '../components/ShareQpiDialog';
+import { Share2 } from 'lucide-react';
 import { CalculatorSkeleton, PickerSkeleton } from '../components/Skeleton';
 import { SidebarContent } from '../components/shell';
 import { useSidebarCollapsed } from '../components/sidebarSlot';
@@ -16,10 +19,12 @@ import {
   downloadBackup,
   emptyState,
   KEYS,
+  loadProgramState,
   parseBackup,
   readItem,
   saveProgramState,
   writeItem,
+  type ProgramState,
 } from '../lib/storage';
 import type { Program } from '../types/curriculum';
 
@@ -49,6 +54,8 @@ export default function Calculator() {
   const [precise, setPrecise] = useState(false);
   const [changing, setChanging] = useState(false);
   const [yearKey, setYearKey] = useState<string | null>(null);
+  const [sisOpen, setSisOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const collapsed = useSidebarCollapsed();
 
   const years = summary?.years ?? [];
@@ -92,6 +99,36 @@ export default function Calculator() {
     }
   };
 
+  const stateHasData = (s: ProgramState) =>
+    [s.grades, s.custom, s.unitOverrides, s.completed, s.removed].some(
+      (o) => Object.keys(o).length > 0,
+    );
+
+  const applySisImport = (code: string, next: ProgramState) => {
+    if (code === program?.code) {
+      actions.replace(next);
+    } else {
+      saveProgramState(code, next);
+      setProgramCode(code);
+      writeItem(KEYS.lastProgram, code);
+      setChanging(false);
+    }
+    setYearKey(null);
+    setSisOpen(false);
+  };
+
+  const sisDialog = sisOpen && (
+    <SisImportDialog
+      programs={programs}
+      current={program}
+      hasDataFor={(code) =>
+        code === program?.code ? hasData : stateHasData(loadProgramState(code))
+      }
+      onClose={() => setSisOpen(false)}
+      onImport={applySisImport}
+    />
+  );
+
   if (curriculum.status === 'loading') {
     // A saved program means the calculator is about to appear; otherwise the picker is.
     return programCode ? <CalculatorSkeleton /> : <PickerSkeleton />;
@@ -122,6 +159,20 @@ export default function Calculator() {
         <p className="mt-3 text-[12px] text-ink-faint">
           Search by code (BS CS), name (Nursing) or division (NS).
         </p>
+        <div className="mt-8 rounded-card border border-line bg-paper px-4 py-3.5">
+          <p className="text-[13.5px] font-bold text-ink">Already have grades on the SIS?</p>
+          <p className="mt-0.5 text-[13px] text-ink-muted">
+            Paste your curriculum table and Unitly finds your program and fills in every grade.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSisOpen(true)}
+            className="mt-2 text-[13px] font-bold text-brand hover:underline"
+          >
+            Import from SIS
+          </button>
+        </div>
+        {sisDialog}
       </section>
     );
   }
@@ -131,6 +182,7 @@ export default function Calculator() {
       hasData={hasData}
       onExport={() => downloadBackup(program.code, fetchedAt, state)}
       onImport={handleImport}
+      onImportSis={() => setSisOpen(true)}
       onClearGrades={() => {
         if (
           confirm(`Clear all grades for ${program.code}? Custom subjects and unit edits are kept.`)
@@ -177,7 +229,7 @@ export default function Calculator() {
                     type="button"
                     onClick={() => setYearKey(y.key)}
                     aria-current={active ? 'true' : undefined}
-                    className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${
+                    className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors duration-200 ${
                       active ? 'bg-brand-soft' : 'hover:bg-surface'
                     }`}
                   >
@@ -205,7 +257,16 @@ export default function Calculator() {
               <p className="min-w-0 truncate text-[14px] font-bold lg:text-[15px]">
                 {titleCase(program.description)}
               </p>
-              {changeButton(true)}
+              <span className="flex shrink-0 items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setSisOpen(true)}
+                  className="text-[12px] font-bold text-white/80 hover:text-white hover:underline"
+                >
+                  Import from SIS
+                </button>
+                {changeButton(true)}
+              </span>
             </div>
             <QpiSummary
               summary={summary}
@@ -214,6 +275,19 @@ export default function Calculator() {
               variant="compact"
               tone="onBlue"
             />
+            {summary.cumulative.qpi !== null && (
+              <button
+                type="button"
+                onClick={() => setShareOpen(true)}
+                className="press group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-brand shadow-[0_8px_24px_-12px_rgb(0_0_0/0.45)] hover:bg-ice hover:shadow-[0_12px_28px_-12px_rgb(0_0_0/0.55)]"
+              >
+                <Share2
+                  aria-hidden
+                  className="size-4 transition-transform duration-300 ease-out group-hover:-rotate-12"
+                />
+                Share QPI
+              </button>
+            )}
           </div>
         </TitleBand>
 
@@ -229,7 +303,7 @@ export default function Calculator() {
                     type="button"
                     onClick={() => setYearKey(y.key)}
                     aria-current={active ? 'true' : undefined}
-                    className={`shrink-0 rounded-full border px-3 py-1.5 text-[12.5px] whitespace-nowrap ${
+                    className={`press shrink-0 rounded-full border px-3 py-1.5 text-[12.5px] whitespace-nowrap transition-colors duration-200 ${
                       active
                         ? 'border-brand/20 bg-brand-soft font-bold text-brand'
                         : 'border-line bg-paper font-semibold text-ink-muted hover:text-ink'
@@ -248,18 +322,32 @@ export default function Calculator() {
           </div>
 
           {changing && (
-            <div className={`mt-4 ${collapsed ? '' : 'lg:mt-0'} lg:mb-2`}>
+            <div className={`mt-4 animate-rise ${collapsed ? '' : 'lg:mt-0'} lg:mb-2`}>
               <ProgramSelector
                 programs={programs}
                 selected={program}
                 onSelect={selectProgram}
                 autoFocus
               />
+              <p className="mt-2 text-[12px] text-ink-muted">
+                Shifted programs?{' '}
+                <button
+                  type="button"
+                  onClick={() => setSisOpen(true)}
+                  className="font-bold text-brand hover:underline"
+                >
+                  Import from SIS
+                </button>{' '}
+                to bring your grades into the new curriculum. Your old program's data is kept.
+              </p>
             </div>
           )}
 
           {year ? (
-            <div className={`mt-5 ${collapsed || changing ? '' : 'lg:mt-0'}`}>
+            <div
+              key={year.key}
+              className={`mt-5 animate-page-in ${collapsed || changing ? '' : 'lg:mt-0'}`}
+            >
               <div className="mb-4 flex items-baseline justify-between gap-3">
                 <h2 className="text-[1.375rem] font-extrabold tracking-tight text-ink">
                   {year.label}
@@ -269,8 +357,14 @@ export default function Calculator() {
                 </span>
               </div>
               <div className="space-y-6">
-                {year.sections.map((s) => (
-                  <SemesterCard key={s.key} section={s} actions={actions} precise={precise} />
+                {year.sections.map((s, i) => (
+                  <div
+                    key={s.key}
+                    className="animate-rise"
+                    style={{ animationDelay: `${60 + i * 70}ms` }}
+                  >
+                    <SemesterCard section={s} actions={actions} precise={precise} />
+                  </div>
                 ))}
               </div>
             </div>
@@ -285,6 +379,15 @@ export default function Calculator() {
           </div>
         </div>
       </div>
+      {sisDialog}
+      {shareOpen && (
+        <ShareQpiDialog
+          program={program}
+          summary={summary}
+          precise={precise}
+          onClose={() => setShareOpen(false)}
+        />
+      )}
     </>
   );
 }
