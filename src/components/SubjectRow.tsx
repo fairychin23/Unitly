@@ -1,9 +1,10 @@
-import { useState } from "react";
-import type { RowView } from "../hooks/useQpiCalculator";
-import type { ProgramActions } from "../hooks/useProgramState";
-import { formatUnits } from "../lib/qpi";
-import { titleCase } from "../lib/text";
-import { GradeInput } from "./GradeInput";
+import { useState } from 'react';
+import type { RowView } from '../hooks/useQpiCalculator';
+import type { ProgramActions } from '../hooks/useProgramState';
+import { formatUnits } from '../lib/qpi';
+import { titleCase } from '../lib/text';
+import { GradeInput } from './GradeInput';
+import { RotateCcw, X } from 'lucide-react';
 
 interface Props {
   row: RowView;
@@ -13,16 +14,18 @@ interface Props {
 }
 
 const fieldCls =
-  "rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-addu focus:ring-2 focus:ring-addu/20 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-addu-light";
+  'rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-addu focus:ring-2 focus:ring-addu/20 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-addu-light';
 
 function parseUnits(v: string): number | null {
   const n = Number(v);
-  return v.trim() !== "" && Number.isFinite(n) && n >= 0 && n <= 30 ? Math.round(n * 10) / 10 : null;
+  return v.trim() !== '' && Number.isFinite(n) && n >= 0 && n <= 30
+    ? Math.round(n * 10) / 10
+    : null;
 }
 
 function UnitsEditor({ row, actions }: { row: RowView; actions: ProgramActions }) {
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState('');
 
   const commit = () => {
     setEditing(false);
@@ -44,8 +47,8 @@ function UnitsEditor({ row, actions }: { row: RowView; actions: ProgramActions }
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => {
-          if (e.key === "Enter") commit();
-          if (e.key === "Escape") setEditing(false);
+          if (e.key === 'Enter') commit();
+          if (e.key === 'Escape') setEditing(false);
         }}
         className={`${fieldCls} h-9 w-14 text-center`}
       />
@@ -56,17 +59,23 @@ function UnitsEditor({ row, actions }: { row: RowView; actions: ProgramActions }
       <button
         type="button"
         tabIndex={-1}
-        title={row.overridden ? `Edited (curriculum: ${formatUnits(row.baseUnits)}). Click to change.` : "Click to edit units"}
+        title={
+          row.overridden
+            ? `Edited (curriculum: ${formatUnits(row.baseUnits)}). Click to change.`
+            : 'Click to edit units'
+        }
         onClick={() => {
           setDraft(String(row.units));
           setEditing(true);
         }}
         className={`h-7 min-w-7 rounded-md px-1 text-[12px] font-semibold tabular-nums hover:bg-slate-100 dark:hover:bg-slate-800 ${
-          row.overridden ? "text-amber-600 dark:text-amber-400" : "text-ink-faint dark:text-slate-300"
+          row.overridden
+            ? 'text-amber-600 dark:text-amber-400'
+            : 'text-ink-faint dark:text-slate-300'
         }`}
       >
         {formatUnits(row.units)}
-        {row.overridden && "*"}
+        {row.overridden && '*'}
       </button>
       {row.overridden && (
         <button
@@ -75,16 +84,24 @@ function UnitsEditor({ row, actions }: { row: RowView; actions: ProgramActions }
           aria-label={`Reset units for ${row.code}`}
           title="Reset to curriculum units"
           onClick={() => actions.setUnitOverride(row.id, null)}
-          className="text-xs text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+          className="grid size-5 place-items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
         >
-          ↺
+          <RotateCcw aria-hidden className="size-3" />
         </button>
       )}
     </span>
   );
 }
 
-function RemoveButton({ label, onClick, className = "" }: { label: string; onClick: () => void; className?: string }) {
+function RemoveButton({
+  label,
+  onClick,
+  className = '',
+}: {
+  label: string;
+  onClick: () => void;
+  className?: string;
+}) {
   return (
     <button
       type="button"
@@ -93,16 +110,14 @@ function RemoveButton({ label, onClick, className = "" }: { label: string; onCli
       onClick={onClick}
       className={`grid size-7 shrink-0 place-items-center rounded-md text-ink-faint transition hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 dark:hover:bg-red-950/40 ${className}`}
     >
-      <svg viewBox="0 0 20 20" className="size-4" fill="currentColor" aria-hidden>
-        <path d="M6.3 5.3a.75.75 0 0 1 1.06 0L10 7.94l2.64-2.64a.75.75 0 1 1 1.06 1.06L11.06 9l2.64 2.64a.75.75 0 1 1-1.06 1.06L10 10.06 7.36 12.7a.75.75 0 0 1-1.06-1.06L8.94 9 6.3 6.36a.75.75 0 0 1 0-1.06z" />
-      </svg>
+      <X aria-hidden className="size-4" />
     </button>
   );
 }
 
 export function SubjectRow({ row, section, actions, autoFocus }: Props) {
   const nonCredit = row.units === 0;
-  const gradeLabel = row.code || row.title || "custom subject";
+  const gradeLabel = row.code || row.title || 'custom subject';
 
   if (row.custom) {
     return (
@@ -136,7 +151,11 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
             }}
             className={`${fieldCls} h-9 w-14 text-center tabular-nums`}
           />
-          <GradeInput value={row.gradeText} label={gradeLabel} onChange={(v) => actions.setGrade(row.id, v)} />
+          <GradeInput
+            value={row.gradeText}
+            label={gradeLabel}
+            onChange={(v) => actions.setGrade(row.id, v)}
+          />
           <RemoveButton label={gradeLabel} onClick={() => actions.removeCustom(section, row.id)} />
         </div>
       </li>
@@ -150,19 +169,25 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
           {row.code}
         </span>
         <span className="flex min-w-0 items-baseline gap-2">
-          <span className="truncate text-[12.5px] font-medium text-ink-muted dark:text-slate-300">{titleCase(row.title)}</span>
+          <span className="truncate text-[12.5px] font-medium text-ink-muted dark:text-slate-300">
+            {titleCase(row.title)}
+          </span>
           {(nonCredit || row.excluded) && (
             <span
-              title={row.excluded ? "ASF and NSTP grades are not included in the QPI" : undefined}
+              title={row.excluded ? 'ASF and NSTP grades are not included in the QPI' : undefined}
               className="shrink-0 rounded bg-slate-100 px-1.5 py-px text-[10.5px] font-semibold whitespace-nowrap text-ink-muted dark:bg-slate-800 dark:text-slate-400"
             >
-              {row.excluded ? "not in QPI" : "non-credit"}
+              {row.excluded ? 'not in QPI' : 'non-credit'}
             </span>
           )}
         </span>
       </div>
       <UnitsEditor row={row} actions={actions} />
-      <GradeInput value={row.gradeText} label={gradeLabel} onChange={(v) => actions.setGrade(row.id, v)} />
+      <GradeInput
+        value={row.gradeText}
+        label={gradeLabel}
+        onChange={(v) => actions.setGrade(row.id, v)}
+      />
       <RemoveButton
         label={gradeLabel}
         onClick={() => actions.removeSubject(row.id)}

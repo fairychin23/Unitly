@@ -3,6 +3,7 @@ import { ProgramSelector } from '../components/ProgramSelector';
 import { QpiSummary } from '../components/QpiSummary';
 import { TitleBand } from '../components/PageHeader';
 import { SemesterCard } from '../components/SemesterCard';
+import { CalculatorSkeleton, PickerSkeleton } from '../components/Skeleton';
 import { SidebarContent } from '../components/shell';
 import { useSidebarCollapsed } from '../components/sidebarSlot';
 import { Toolbar } from '../components/Toolbar';
@@ -92,12 +93,8 @@ export default function Calculator() {
   };
 
   if (curriculum.status === 'loading') {
-    return (
-      <div
-        className="mx-auto mt-10 h-11 max-w-xl animate-pulse rounded-lg bg-line"
-        aria-label="Loading curriculum"
-      />
-    );
+    // A saved program means the calculator is about to appear; otherwise the picker is.
+    return programCode ? <CalculatorSkeleton /> : <PickerSkeleton />;
   }
   if (curriculum.status === 'error') {
     return (

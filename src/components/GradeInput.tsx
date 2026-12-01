@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { NEUTRAL_LABELS, NEUTRAL_MARKS, NUMERIC_GRADES, parseGrade } from "../lib/grades";
+import { useEffect, useRef, useState } from 'react';
+import { NEUTRAL_LABELS, NEUTRAL_MARKS, NUMERIC_GRADES, parseGrade } from '../lib/grades';
+import { ChevronDown } from 'lucide-react';
 
 interface Props {
   value: string;
@@ -9,7 +10,7 @@ interface Props {
 
 /** Move focus to the next/previous grade input on the page. */
 function focusSibling(from: HTMLElement, dir: 1 | -1) {
-  const all = Array.from(document.querySelectorAll<HTMLInputElement>("input[data-grade-input]"));
+  const all = Array.from(document.querySelectorAll<HTMLInputElement>('input[data-grade-input]'));
   const next = all[all.indexOf(from as HTMLInputElement) + dir];
   if (next) {
     next.focus();
@@ -27,12 +28,12 @@ export function GradeInput({ value, onChange, label }: Props) {
     const close = (e: Event) => {
       if (!wrap.current?.contains(e.target as Node)) setOpen(false);
     };
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", esc);
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', esc);
     return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", esc);
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', esc);
     };
   }, [open]);
 
@@ -41,7 +42,7 @@ export function GradeInput({ value, onChange, label }: Props) {
     setOpen(false);
   };
 
-  const neutral = parsed.valid && parsed.mark !== "" && parsed.points === null;
+  const neutral = parsed.valid && parsed.mark !== '' && parsed.points === null;
 
   return (
     <div ref={wrap} className="relative flex items-stretch">
@@ -49,7 +50,11 @@ export function GradeInput({ value, onChange, label }: Props) {
         data-grade-input
         aria-label={`Grade for ${label}`}
         aria-invalid={!parsed.valid}
-        title={!parsed.valid ? "Use A, B+, B, C+, C, D, F, FD, W, WP, S, U, INC or 4.0–0" : NEUTRAL_LABELS[parsed.mark]}
+        title={
+          !parsed.valid
+            ? 'Use A, B+, B, C+, C, D, F, FD, W, WP, S, U, INC or 4.0–0'
+            : NEUTRAL_LABELS[parsed.mark]
+        }
         value={value}
         placeholder="—"
         inputMode="text"
@@ -63,21 +68,21 @@ export function GradeInput({ value, onChange, label }: Props) {
           if (parsed.valid && parsed.mark !== value) onChange(parsed.mark);
         }}
         onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === "ArrowDown") {
+          if (e.key === 'Enter' || e.key === 'ArrowDown') {
             e.preventDefault();
             if (parsed.valid && parsed.mark !== value) onChange(parsed.mark);
             focusSibling(e.currentTarget, 1);
-          } else if (e.key === "ArrowUp") {
+          } else if (e.key === 'ArrowUp') {
             e.preventDefault();
             focusSibling(e.currentTarget, -1);
           }
         }}
         className={`h-8 w-11 rounded-l-md border bg-white text-center text-[13px] font-bold uppercase outline-none focus:z-10 focus:ring-2 dark:bg-slate-900 ${
           !parsed.valid
-            ? "border-red-500 text-red-600 ring-red-500/20 focus:ring-red-500/25 dark:text-red-400"
+            ? 'border-red-500 text-red-600 ring-red-500/20 focus:ring-red-500/25 dark:text-red-400'
             : neutral
-              ? "border-slate-200 text-slate-500 focus:border-addu focus:ring-addu/20 dark:border-slate-700 dark:text-slate-400"
-              : "border-slate-200 text-slate-900 focus:border-addu focus:ring-addu/20 dark:border-slate-700 dark:text-slate-100 dark:focus:border-addu-light"
+              ? 'border-slate-200 text-slate-500 focus:border-addu focus:ring-addu/20 dark:border-slate-700 dark:text-slate-400'
+              : 'border-slate-200 text-slate-900 focus:border-addu focus:ring-addu/20 dark:border-slate-700 dark:text-slate-100 dark:focus:border-addu-light'
         }`}
       />
       <button
@@ -89,9 +94,7 @@ export function GradeInput({ value, onChange, label }: Props) {
         onClick={() => setOpen((o) => !o)}
         className="grid h-8 w-6 place-items-center rounded-r-md border border-l-0 border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-addu dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700"
       >
-        <svg viewBox="0 0 20 20" className="size-4" fill="currentColor">
-          <path d="M5.2 7.2a.75.75 0 0 1 1.06 0L10 10.94l3.74-3.74a.75.75 0 1 1 1.06 1.06l-4.27 4.27a.75.75 0 0 1-1.06 0L5.2 8.26a.75.75 0 0 1 0-1.06z" />
-        </svg>
+        <ChevronDown aria-hidden className="size-3.5" />
       </button>
 
       {open && (
@@ -108,8 +111,8 @@ export function GradeInput({ value, onChange, label }: Props) {
                 onClick={() => pick(g)}
                 className={`h-10 rounded-lg text-sm font-bold ${
                   parsed.mark === g
-                    ? "bg-addu text-white"
-                    : "bg-slate-100 text-slate-800 hover:bg-addu/10 hover:text-addu dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-addu-light/20"
+                    ? 'bg-addu text-white'
+                    : 'bg-slate-100 text-slate-800 hover:bg-addu/10 hover:text-addu dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-addu-light/20'
                 }`}
               >
                 {g}
@@ -126,8 +129,8 @@ export function GradeInput({ value, onChange, label }: Props) {
                 onClick={() => pick(g)}
                 className={`h-9 rounded-lg text-xs font-bold ${
                   parsed.mark === g
-                    ? "bg-slate-700 text-white dark:bg-slate-300 dark:text-slate-900"
-                    : "bg-slate-50 text-slate-500 hover:bg-slate-200 dark:bg-slate-800/60 dark:text-slate-400 dark:hover:bg-slate-700"
+                    ? 'bg-slate-700 text-white dark:bg-slate-300 dark:text-slate-900'
+                    : 'bg-slate-50 text-slate-500 hover:bg-slate-200 dark:bg-slate-800/60 dark:text-slate-400 dark:hover:bg-slate-700'
                 }`}
               >
                 {g}
@@ -137,7 +140,7 @@ export function GradeInput({ value, onChange, label }: Props) {
           <button
             type="button"
             role="menuitem"
-            onClick={() => pick("")}
+            onClick={() => pick('')}
             className="mt-2 h-9 w-full rounded-lg text-sm text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
           >
             Clear grade

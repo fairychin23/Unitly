@@ -12,6 +12,7 @@ import {
 } from '../lib/schedule';
 import { titleCase } from '../lib/text';
 import type { Day, Subject } from '../types/schedule';
+import { ChevronDown } from 'lucide-react';
 
 const STORAGE_KEY = 'unitly.schedule.v1';
 
@@ -149,14 +150,14 @@ export default function Schedule() {
 
   return (
     <Page title="Schedule" width="max-w-4xl">
-
       {hasSchedule ? (
         <details className="group rounded-card bg-paper shadow-raise">
           <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-medium sm:px-6">
             Edit pasted schedule
-            <span className="text-ink-muted transition-transform group-open:rotate-180" aria-hidden>
-              ▾
-            </span>
+            <ChevronDown
+              aria-hidden
+              className="size-4 text-ink-muted transition-transform group-open:rotate-180"
+            />
           </summary>
           <div className="px-5 pb-5 sm:px-6 sm:pb-6">
             <PasteForm

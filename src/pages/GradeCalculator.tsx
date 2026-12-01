@@ -14,6 +14,7 @@ import {
   type Term,
   type TermItem,
 } from '../lib/termGrades';
+import { Plus, X } from 'lucide-react';
 
 const fmt = (n: number | null, d = 2) => (n === null ? '—' : n.toFixed(d));
 
@@ -222,7 +223,7 @@ export default function GradeCalculator() {
                         onClick={() => removeItem(t.id, it.id)}
                         className="grid size-7 shrink-0 place-items-center rounded-md text-ink-faint hover:bg-red-50 hover:text-red-600 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
                       >
-                        ×
+                        <X aria-hidden className="size-4" />
                       </button>
                     </li>
                   ))}
@@ -231,9 +232,9 @@ export default function GradeCalculator() {
                   <button
                     type="button"
                     onClick={() => addItem(t.id)}
-                    className="font-medium text-ink-faint hover:text-brand"
+                    className="inline-flex items-center gap-1 font-medium text-ink-faint hover:text-brand"
                   >
-                    + Add a score
+                    <Plus aria-hidden className="size-3.5" /> Add a score
                   </button>
                   <span className="text-ink-faint tabular-nums">
                     {r.possible > 0
@@ -392,7 +393,7 @@ export default function GradeCalculator() {
                       }
                       className="grid size-7 place-items-center rounded-md text-ink-faint hover:bg-red-50 hover:text-red-600 disabled:opacity-30"
                     >
-                      ×
+                      <X aria-hidden className="size-4" />
                     </button>
                   </li>
                 ))}
@@ -408,9 +409,9 @@ export default function GradeCalculator() {
                     ],
                   }))
                 }
-                className="mt-2 font-semibold text-brand hover:underline"
+                className="mt-2 inline-flex items-center gap-1 font-semibold text-brand hover:underline"
               >
-                + Add a term
+                <Plus aria-hidden className="size-3.5" /> Add a term
               </button>
             </div>
 

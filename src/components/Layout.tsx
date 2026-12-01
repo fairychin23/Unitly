@@ -2,22 +2,23 @@ import { useMemo, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { KEYS, readItem, writeItem } from '../lib/storage';
 import {
-  BookIcon,
-  CalculatorIcon,
-  CalendarIcon,
-  ChartIcon,
-  DeviceIcon,
-  HomeIcon,
-  SidebarIcon,
-} from './icons';
+  BookOpen,
+  Calculator,
+  CalendarDays,
+  ChartLine,
+  House,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Smartphone,
+} from 'lucide-react';
 import { SidebarSlotContext } from './sidebarSlot';
 
 const navLinks = [
-  { to: '/', label: 'Home', short: 'Home', Icon: HomeIcon, end: true },
-  { to: '/calculator', label: 'QPI calculator', short: 'QPI', Icon: ChartIcon, end: false },
-  { to: '/grades', label: 'Grade calculator', short: 'Grades', Icon: CalculatorIcon, end: false },
-  { to: '/schedule', label: 'Schedule', short: 'Schedule', Icon: CalendarIcon, end: false },
-  { to: '/how-it-works', label: 'About QPI', short: 'About', Icon: BookIcon, end: false },
+  { to: '/', label: 'Home', short: 'Home', Icon: House, end: true },
+  { to: '/calculator', label: 'QPI calculator', short: 'QPI', Icon: ChartLine, end: false },
+  { to: '/grades', label: 'Grade calculator', short: 'Grades', Icon: Calculator, end: false },
+  { to: '/schedule', label: 'Schedule', short: 'Schedule', Icon: CalendarDays, end: false },
+  { to: '/how-it-works', label: 'About QPI', short: 'About', Icon: BookOpen, end: false },
 ];
 
 /**
@@ -49,7 +50,11 @@ export default function Layout() {
               title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               className="hidden size-8 place-items-center rounded-md text-ink-faint transition-colors hover:bg-surface hover:text-ink lg:grid"
             >
-              <SidebarIcon />
+              {collapsed ? (
+                <PanelLeftOpen aria-hidden className="size-4" />
+              ) : (
+                <PanelLeftClose aria-hidden className="size-4" />
+              )}
             </button>
             <Link
               to="/"
@@ -67,7 +72,7 @@ export default function Layout() {
               </span>
             )}
             <span className="ml-auto hidden items-center gap-1.5 text-xs text-ink-faint sm:flex">
-              <DeviceIcon className="size-3.5" />
+              <Smartphone aria-hidden className="size-3.5" />
               Saved on this device
             </span>
           </div>
@@ -96,7 +101,7 @@ export default function Layout() {
                     } ${isActive ? 'bg-brand-soft font-bold text-brand' : 'font-medium text-ink-muted hover:bg-surface hover:text-ink'}`
                   }
                 >
-                  <Icon className={collapsed ? 'size-5' : 'size-4'} />
+                  <Icon aria-hidden className={collapsed ? 'size-5' : 'size-4'} />
                   {!collapsed && label}
                 </NavLink>
               ))}
@@ -132,7 +137,7 @@ export default function Layout() {
                 `flex flex-col items-center gap-0.5 py-2 text-[11px] ${isActive ? 'font-bold text-brand' : 'font-medium text-ink-faint'}`
               }
             >
-              <Icon className="size-5" />
+              <Icon aria-hidden className="size-5" />
               {short}
             </NavLink>
           ))}
