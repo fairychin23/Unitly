@@ -1,63 +1,134 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { KEYS, readItem, writeItem } from '../lib/storage';
+import { BookIcon, CalendarIcon, ChartIcon, DeviceIcon, HomeIcon, SidebarIcon } from './icons';
+import { SidebarSlotContext } from './sidebarSlot';
 
 const navLinks = [
-  { to: '/calculator', label: 'Calculator', shortLabel: 'Calculator' },
-  { to: '/schedule', label: 'Schedule', shortLabel: 'Schedule' },
-  { to: '/how-it-works', label: 'How QPI Works', shortLabel: 'How' },
+  { to: '/', label: 'Home', short: 'Home', Icon: HomeIcon, end: true },
+  { to: '/calculator', label: 'QPI calculator', short: 'QPI', Icon: ChartIcon, end: false },
+  { to: '/schedule', label: 'Schedule', short: 'Schedule', Icon: CalendarIcon, end: false },
+  { to: '/how-it-works', label: 'About QPI', short: 'About', Icon: BookIcon, end: false },
 ];
 
+/**
+ * App shell: a slim top bar; on desktop a left sidebar (page slot + navigation) that collapses
+ * to an icon rail, on phones a bottom tab bar. Pages lay out their own content area.
+ */
 export default function Layout() {
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [collapsed, setCollapsed] = useState(() => readItem(KEYS.sidebarCollapsed) === '1');
+  const sidebar = useMemo(() => ({ slot, collapsed }), [slot, collapsed]);
+  const toggleSidebar = () =>
+    setCollapsed((c) => {
+      writeItem(KEYS.sidebarCollapsed, c ? null : '1');
+      return !c;
+    });
+  const { pathname } = useLocation();
+  const current = navLinks.find((l) => (l.end ? pathname === l.to : pathname.startsWith(l.to)));
+
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-clip">
-      <div>
-        <header className="border-b border-line bg-paper">
-          <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6">
+    <SidebarSlotContext.Provider value={sidebar}>
+      <div className="flex min-h-dvh flex-col bg-canvas">
+        <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur">
+          <div className="flex h-12 items-center gap-2 px-4 lg:px-3">
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-expanded={!collapsed}
+              title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              className="hidden size-8 place-items-center rounded-md text-ink-faint transition-colors hover:bg-surface hover:text-ink lg:grid"
+            >
+              <SidebarIcon />
+            </button>
             <Link
               to="/"
-              className="flex shrink-0 items-center gap-2 font-serif text-2xl font-bold text-navy"
+              className="flex shrink-0 items-center gap-2 text-[15px] font-extrabold tracking-tight text-ink"
             >
-              <img
-                src="/logo.png"
-                alt=""
-                width={28}
-                height={28}
-                className="size-7 rounded-[22%] sm:size-8"
-              />
+              <img src="/logo.png" alt="" width={24} height={24} className="size-6 rounded-[22%]" />
               <span>
                 Unit<span className="text-brand">ly</span>
               </span>
             </Link>
-            <nav className="flex gap-0.5 text-sm sm:gap-1">
-              {navLinks.map(({ to, label, shortLabel }) => (
-                <NavLink
-                  key={to}
-                  to={to}
-                  className={({ isActive }) =>
-                    `whitespace-nowrap rounded-full px-2.5 py-1.5 transition-colors sm:px-3 ${
-                      isActive
-                        ? 'bg-brand-soft font-semibold text-navy'
-                        : 'text-ink-muted hover:text-navy'
-                    }`
-                  }
-                >
-                  <span className="sm:hidden">{shortLabel}</span>
-                  <span className="hidden sm:inline">{label}</span>
-                </NavLink>
-              ))}
-            </nav>
+            {current && current.to !== '/' && (
+              <span className="hidden min-w-0 items-center gap-2 text-[13px] text-ink-faint sm:flex">
+                <span aria-hidden>/</span>
+                <span className="truncate font-medium text-ink-muted">{current.label}</span>
+              </span>
+            )}
+            <span className="ml-auto hidden items-center gap-1.5 text-xs text-ink-faint sm:flex">
+              <DeviceIcon className="size-3.5" />
+              Saved on this device
+            </span>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-3xl px-4 pb-10 sm:px-6 sm:pb-14">
-          <Outlet />
-        </main>
-      </div>
+        <div
+          className={`flex-1 lg:grid ${collapsed ? 'lg:grid-cols-[3.5rem_minmax(0,1fr)]' : 'lg:grid-cols-[15rem_minmax(0,1fr)]'}`}
+        >
+          <aside className="sticky top-12 hidden h-[calc(100dvh-3rem)] flex-col overflow-x-hidden overflow-y-auto border-r border-line bg-paper lg:flex">
+            {/* The page slot stays mounted while collapsed so its portal keeps working; it's just hidden. */}
+            <div
+              ref={setSlot}
+              className={`border-b border-line empty:hidden ${collapsed ? 'hidden' : ''}`}
+            />
+            <nav className={`space-y-0.5 ${collapsed ? 'p-2' : 'p-3'}`} aria-label="Main">
+              {navLinks.map(({ to, label, Icon, end }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={end}
+                  title={collapsed ? label : undefined}
+                  aria-label={collapsed ? label : undefined}
+                  className={({ isActive }) =>
+                    `flex items-center rounded-lg text-[13.5px] transition-colors ${
+                      collapsed ? 'justify-center py-2.5' : 'gap-2.5 px-2.5 py-2'
+                    } ${isActive ? 'bg-brand-soft font-bold text-brand' : 'font-medium text-ink-muted hover:bg-surface hover:text-ink'}`
+                  }
+                >
+                  <Icon className={collapsed ? 'size-5' : 'size-4'} />
+                  {!collapsed && label}
+                </NavLink>
+              ))}
+            </nav>
+            {!collapsed && (
+              <p className="mt-auto px-5 py-4 text-[11.5px] leading-relaxed text-ink-faint">
+                Unofficial student project. Not affiliated with Ateneo de Davao University.
+              </p>
+            )}
+          </aside>
 
-      <footer className="mt-auto border-t border-line">
-        <p className="mx-auto max-w-3xl px-4 py-6 text-center text-xs text-ink-muted sm:px-6">
-          Unofficial student project. Not affiliated with Ateneo de Davao University.
-        </p>
-      </footer>
-    </div>
+          {/* Home is fully blue edge to edge, so it carries its own bottom space and disclaimer. */}
+          <main className={`min-w-0 ${pathname === '/' ? '' : 'pb-20 lg:pb-0'}`}>
+            <Outlet />
+            {pathname !== '/' && (
+              <p className="px-4 pt-2 pb-6 text-center text-[11.5px] text-ink-faint lg:hidden">
+                Unofficial student project. Not affiliated with Ateneo de Davao University.
+              </p>
+            )}
+          </main>
+        </div>
+
+        <nav
+          aria-label="Main"
+          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        >
+          {navLinks.map(({ to, short, Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `flex flex-col items-center gap-0.5 py-2 text-[11px] ${isActive ? 'font-bold text-brand' : 'font-medium text-ink-faint'}`
+              }
+            >
+              <Icon className="size-5" />
+              {short}
+            </NavLink>
+          ))}
+        </nav>
+      </div>
+    </SidebarSlotContext.Provider>
   );
 }

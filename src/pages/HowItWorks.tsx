@@ -1,5 +1,5 @@
 import Card from '../components/Card';
-import PageHeader from '../components/PageHeader';
+import { Page } from '../components/PageHeader';
 import { GRADE_POINTS, NEUTRAL_LABELS, NEUTRAL_MARKS } from '../lib/grades';
 import { HONORS, LIST_MIN_UNITS, SEMESTER_LISTS } from '../lib/qpi';
 
@@ -16,12 +16,11 @@ function ranges(mins: readonly { min: number; label: string }[]) {
 
 export default function HowItWorks() {
   return (
-    <section className="space-y-6 sm:space-y-8">
-      <PageHeader title="How QPI Works" />
+    <Page title="About QPI">
 
       <Card className="space-y-3">
-        <h2 className="font-serif text-2xl font-bold text-ink">The formula</h2>
-        <p className="rounded-xl bg-surface p-4 text-center font-mono text-sm text-ink sm:text-base">
+        <h2 className="text-lg font-extrabold tracking-tight text-ink">The formula</h2>
+        <p className="rounded-lg bg-surface p-4 text-center font-mono text-sm text-ink sm:text-base">
           QPI = Σ (grade point × units) ÷ Σ units
         </p>
         <p className="text-sm text-ink-muted">
@@ -35,7 +34,7 @@ export default function HowItWorks() {
       </Card>
 
       <Card className="space-y-4">
-        <h2 className="font-serif text-2xl font-bold text-ink">Grade points</h2>
+        <h2 className="text-lg font-extrabold tracking-tight text-ink">Grade points</h2>
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
           {LETTERS.map((g) => (
             <div key={g} className="rounded-xl bg-surface p-3 text-center">
@@ -69,7 +68,7 @@ export default function HowItWorks() {
       </Card>
 
       <Card className="space-y-4">
-        <h2 className="font-serif text-2xl font-bold text-ink">Graduation honors</h2>
+        <h2 className="text-lg font-extrabold tracking-tight text-ink">Graduation honors</h2>
         <ul className="divide-y divide-line text-sm">
           {ranges(HONORS).map((h) => (
             <li key={h.label} className="flex justify-between py-2">
@@ -85,7 +84,7 @@ export default function HowItWorks() {
       </Card>
 
       <Card className="space-y-4">
-        <h2 className="font-serif text-2xl font-bold text-ink">President’s and Dean’s List</h2>
+        <h2 className="text-lg font-extrabold tracking-tight text-ink">President’s and Dean’s List</h2>
         <ul className="divide-y divide-line text-sm">
           {ranges(SEMESTER_LISTS).map((l) => (
             <li key={l.label} className="flex justify-between py-2">
@@ -107,6 +106,6 @@ export default function HowItWorks() {
         </a>
         . Unitly is unofficial; your SIS grades and the Registrar have the final word.
       </p>
-    </section>
+    </Page>
   );
 }

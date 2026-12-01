@@ -8,9 +8,8 @@
  * Every token here becomes a utility: bg-brand, text-ink-muted, rounded-card, font-sans, etc.
  */
 @theme {
-  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Serif display face for page and section titles, after addu.edu.ph */
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  /* One family for everything: Figtree, dense UI sizes, extra-bold numbers. */
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace;
 
   /*
@@ -32,20 +31,22 @@
   --color-addu-light: #3069c4;
 
   /* Neutrals with an ice-blue cast so white panels feel like the logo's ribbon on its tile */
-  --color-canvas: #eef4fc;
+  --color-canvas: #f5f8fd;
   --color-paper: #ffffff;
-  --color-surface: #f3f8fe;
-  --color-line: #d6e4f5;
+  --color-surface: #f3f7fd;
+  --color-line: #e6edf7; /* hairline dividers */
+  --color-line-strong: #d6e4f5;
   --color-ink: #0b1f4b;
-  --color-ink-muted: #4f5f80;
+  --color-ink-muted: #5b6b8c;
+  --color-ink-faint: #9aa8c2;
 
   /*
    * One shape system. Surfaces (cards, panels, menus, the QPI bar) share --radius-card;
    * controls inside them use the smaller steps; actions (buttons, nav, badges) are pills.
    */
-  --radius-card: 0.875rem;
-  --radius-sheet: 0.875rem;
-  --radius-2xl: 0.875rem;
+  --radius-card: 0.75rem;
+  --radius-sheet: 0.75rem;
+  --radius-2xl: 0.75rem;
   --radius-xl: 0.625rem;
   --radius-lg: 0.5rem;
   --radius-md: 0.375rem;
@@ -68,35 +69,41 @@
   --color-slate-900: #0b1f4b;
   --color-slate-950: #071535;
 
-  /* Depth: a crisp edge plus a soft logo-blue ambient shadow */
-  --shadow-sheet:
-    0 0 0 1px rgb(3 62 165 / 0.06), 0 1px 2px rgb(11 31 75 / 0.06), 0 12px 28px -14px rgb(3 62 165 / 0.28);
-  --shadow-raise: 0 1px 2px rgb(11 31 75 / 0.1), 0 4px 10px -4px rgb(3 62 165 / 0.35);
+  /* Flat app surfaces: hairline borders do the work; shadows only for floating menus. */
+  --shadow-sheet: 0 0 0 1px var(--color-line);
+  --shadow-raise: 0 1px 2px rgb(11 31 75 / 0.08);
+  --shadow-pop: 0 12px 32px -12px rgb(11 31 75 / 0.25), 0 0 0 1px var(--color-line);
 }
 
 @layer components {
   /*
-   * Full-width title block (PageHeader) in the logo's royal blue, with translucent ice-blue
-   * ribbons sweeping in from the right like the U's folds. The ::before layer spans the
-   * viewport; Layout's root clips horizontal overflow so it never causes sideways scroll.
+   * Title band from the earlier Unitly design: logo royal blue shading to deep blue, a soft
+   * bright-blue glow top-left, and translucent ice-blue ribbons sweeping in from the right like
+   * the folds of the logo's U. It fills its own box (the main column), so it never runs under
+   * the sidebar.
    */
   .title-band {
-    position: relative;
-    isolation: isolate;
-  }
-  .title-band::before {
-    content: '';
-    position: absolute;
-    inset-block: 0;
-    left: 50%;
-    width: 100vw;
-    transform: translateX(-50%);
-    z-index: -1;
+    color: #fff;
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 320' preserveAspectRatio='xMaxYMax slice'%3E%3Cpath d='M640 320C780 150 960 70 1200 40V320Z' fill='%23ffffff' fill-opacity='.06'/%3E%3Cpath d='M800 320C900 200 1040 150 1200 140V320Z' fill='%23c5defc' fill-opacity='.13'/%3E%3Cpath d='M960 320C1030 260 1110 236 1200 232V320Z' fill='%23d8eafb' fill-opacity='.16'/%3E%3Cpath d='M780 320C900 210 1040 160 1200 120' fill='none' stroke='%23d8eafb' stroke-opacity='.3' stroke-width='1.5'/%3E%3C/svg%3E")
         right bottom / cover no-repeat,
       radial-gradient(60% 120% at 0% 0%, rgb(48 105 196 / 0.55), transparent 70%),
       linear-gradient(180deg, var(--color-brand) 0%, var(--color-brand-deep) 100%);
+  }
+  /* Small-caps section label: "CUMULATIVE QPI", "FIRST SEMESTER". */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+  /* Big extra-bold figures with tight tracking (the QPI readouts). */
+  .figure {
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
   }
 }
 

@@ -8,23 +8,21 @@ interface Props {
   hasData: boolean;
 }
 
-const btn =
-  "inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40";
-const neutral =
-  "border-slate-200 bg-white text-slate-700 hover:border-addu hover:text-addu dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-addu-light dark:hover:text-addu-light";
-const danger =
-  "border-slate-200 bg-white text-slate-600 hover:border-red-400 hover:text-red-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-red-500 dark:hover:text-red-400";
+const item =
+  "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-[13px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 
+/** Backup and reset actions, as a quiet list (side panel on desktop, bottom of the page on phones). */
 export function Toolbar({ onExport, onImport, onClearGrades, onReset, hasData }: Props) {
   const file = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <button type="button" className={`${btn} ${neutral}`} onClick={onExport} disabled={!hasData}>
+    <div className="space-y-1">
+      <p className="eyebrow px-2 pb-1">Your data</p>
+      <button type="button" className={`${item} text-ink-muted hover:bg-surface hover:text-ink`} onClick={onExport} disabled={!hasData}>
         Export backup
       </button>
-      <button type="button" className={`${btn} ${neutral}`} onClick={() => file.current?.click()}>
-        Import
+      <button type="button" className={`${item} text-ink-muted hover:bg-surface hover:text-ink`} onClick={() => file.current?.click()}>
+        Import backup
       </button>
       <input
         ref={file}
@@ -37,12 +35,11 @@ export function Toolbar({ onExport, onImport, onClearGrades, onReset, hasData }:
           e.target.value = "";
         }}
       />
-      <span className="flex-1" />
-      <button type="button" className={`${btn} ${danger}`} onClick={onClearGrades} disabled={!hasData}>
+      <button type="button" className={`${item} text-ink-muted hover:bg-surface hover:text-ink`} onClick={onClearGrades} disabled={!hasData}>
         Clear grades
       </button>
-      <button type="button" className={`${btn} ${danger}`} onClick={onReset} disabled={!hasData}>
-        Reset program
+      <button type="button" className={`${item} text-ink-muted hover:bg-red-50 hover:text-red-600`} onClick={onReset} disabled={!hasData}>
+        Start over
       </button>
     </div>
   );

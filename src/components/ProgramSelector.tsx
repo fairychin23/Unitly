@@ -6,6 +6,7 @@ interface Props {
   programs: Program[];
   selected: Program | null;
   onSelect: (p: Program) => void;
+  autoFocus?: boolean;
 }
 
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -19,7 +20,7 @@ function matches(p: Program, query: string): boolean {
 }
 
 export const ProgramSelector = forwardRef<HTMLInputElement, Props>(function ProgramSelector(
-  { programs, selected, onSelect },
+  { programs, selected, onSelect, autoFocus },
   ref,
 ) {
   const [query, setQuery] = useState("");
@@ -62,7 +63,7 @@ export const ProgramSelector = forwardRef<HTMLInputElement, Props>(function Prog
       <div className="relative">
         <svg
           viewBox="0 0 24 24"
-          className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-slate-400"
+          className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-faint"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
@@ -73,6 +74,7 @@ export const ProgramSelector = forwardRef<HTMLInputElement, Props>(function Prog
         </svg>
         <input
           ref={ref}
+          autoFocus={autoFocus}
           id={`${listId}-input`}
           role="combobox"
           aria-expanded={open}
@@ -91,7 +93,7 @@ export const ProgramSelector = forwardRef<HTMLInputElement, Props>(function Prog
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
           onKeyDown={onKeyDown}
-          className="h-14 w-full rounded-xl border border-slate-300 bg-white pr-4 pl-12 text-base text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-addu focus:ring-4 focus:ring-addu/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-addu-light dark:focus:ring-addu-light/20"
+          className="h-11 w-full rounded-lg border border-line-strong bg-white pr-4 pl-10 text-[14px] font-medium text-ink outline-none placeholder:font-normal placeholder:text-ink-faint focus:border-addu focus:ring-2 focus:ring-addu/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-addu-light dark:focus:ring-addu-light/20"
         />
       </div>
 
@@ -99,7 +101,7 @@ export const ProgramSelector = forwardRef<HTMLInputElement, Props>(function Prog
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-40 mt-2 max-h-80 w-full overflow-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+          className="absolute z-40 mt-1.5 max-h-80 w-full overflow-auto rounded-xl bg-white p-1 shadow-pop dark:border-slate-700 dark:bg-slate-900"
         >
           {results.length === 0 && <li className="px-3 py-3 text-sm text-slate-500">No programs match “{query}”.</li>}
           {results.map((p, i) => (
@@ -111,16 +113,16 @@ export const ProgramSelector = forwardRef<HTMLInputElement, Props>(function Prog
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => choose(p)}
               onMouseEnter={() => setActive(i)}
-              className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 ${
+              className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 ${
                 i === active ? "bg-addu/10 dark:bg-addu-light/15" : ""
               }`}
             >
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold text-slate-900 dark:text-slate-100">
+                <span className="block text-[13.5px] font-semibold text-ink dark:text-slate-100">
                   {p.code}
                   {selected?.code === p.code && <span className="ml-2 text-xs font-normal text-addu dark:text-addu-light">current</span>}
                 </span>
-                <span className="block truncate text-sm text-slate-500 dark:text-slate-400">{titleCase(p.description)}</span>
+                <span className="block truncate text-[12.5px] text-ink-muted dark:text-slate-400">{titleCase(p.description)}</span>
               </span>
               {p.division && (
                 <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">

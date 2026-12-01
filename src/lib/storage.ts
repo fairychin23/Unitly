@@ -36,6 +36,7 @@ const OLD_PREFIX = "blueqpi:v1:"; // name before the rename to Unitly
 export const KEYS = {
   lastProgram: `${PREFIX}last-program`,
   theme: `${PREFIX}theme`,
+  sidebarCollapsed: `${PREFIX}sidebar-collapsed`,
   program: (code: string) => `${PREFIX}program:${code}`,
 };
 

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { toBlob } from 'html-to-image';
 import Card from '../components/Card';
-import PageHeader from '../components/PageHeader';
+import { Page } from '../components/PageHeader';
 import {
   DAY_NAMES,
   activeDays,
@@ -148,8 +148,7 @@ export default function Schedule() {
   };
 
   return (
-    <section className="space-y-5 sm:space-y-6">
-      <PageHeader title="Schedule" />
+    <Page title="Schedule" width="max-w-4xl">
 
       {hasSchedule ? (
         <details className="group rounded-card bg-paper shadow-raise">
@@ -215,7 +214,7 @@ export default function Schedule() {
             <div className="rounded-sheet bg-paper p-3 shadow-sheet sm:p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1 sm:mb-5 sm:px-0">
                 <div>
-                  <h2 className="font-serif text-2xl font-bold">My classes</h2>
+                  <h2 className="text-lg font-extrabold tracking-tight">My classes</h2>
                   <p className="text-sm text-ink-muted tabular-nums">
                     {subjects.length} subjects, {totalUnits} units
                   </p>
@@ -281,7 +280,7 @@ export default function Schedule() {
           <SubjectList subjects={subjects} />
         </>
       )}
-    </section>
+    </Page>
   );
 }
 

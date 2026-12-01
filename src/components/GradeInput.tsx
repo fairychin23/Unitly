@@ -72,12 +72,12 @@ export function GradeInput({ value, onChange, label }: Props) {
             focusSibling(e.currentTarget, -1);
           }
         }}
-        className={`h-11 w-14 rounded-l-lg border bg-white text-center font-mono text-base font-semibold uppercase outline-none focus:z-10 focus:ring-4 dark:bg-slate-900 ${
+        className={`h-8 w-11 rounded-l-md border bg-white text-center text-[13px] font-bold uppercase outline-none focus:z-10 focus:ring-2 dark:bg-slate-900 ${
           !parsed.valid
             ? "border-red-500 text-red-600 ring-red-500/20 focus:ring-red-500/25 dark:text-red-400"
             : neutral
-              ? "border-slate-300 text-slate-500 focus:border-addu focus:ring-addu/20 dark:border-slate-700 dark:text-slate-400"
-              : "border-slate-300 text-slate-900 focus:border-addu focus:ring-addu/20 dark:border-slate-700 dark:text-slate-100 dark:focus:border-addu-light"
+              ? "border-slate-200 text-slate-500 focus:border-addu focus:ring-addu/20 dark:border-slate-700 dark:text-slate-400"
+              : "border-slate-200 text-slate-900 focus:border-addu focus:ring-addu/20 dark:border-slate-700 dark:text-slate-100 dark:focus:border-addu-light"
         }`}
       />
       <button
@@ -87,7 +87,7 @@ export function GradeInput({ value, onChange, label }: Props) {
         aria-expanded={open}
         tabIndex={-1}
         onClick={() => setOpen((o) => !o)}
-        className="grid h-11 w-9 place-items-center rounded-r-lg border border-l-0 border-slate-300 bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-addu dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700"
+        className="grid h-8 w-6 place-items-center rounded-r-md border border-l-0 border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-addu dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700"
       >
         <svg viewBox="0 0 20 20" className="size-4" fill="currentColor">
           <path d="M5.2 7.2a.75.75 0 0 1 1.06 0L10 10.94l3.74-3.74a.75.75 0 1 1 1.06 1.06l-4.27 4.27a.75.75 0 0 1-1.06 0L5.2 8.26a.75.75 0 0 1 0-1.06z" />
@@ -97,7 +97,7 @@ export function GradeInput({ value, onChange, label }: Props) {
       {open && (
         <div
           role="menu"
-          className="absolute top-12 right-0 z-30 w-60 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+          className="absolute top-9 right-0 z-30 w-60 rounded-xl bg-white p-2 shadow-pop dark:border-slate-700 dark:bg-slate-900"
         >
           <div className="grid grid-cols-4 gap-1.5">
             {NUMERIC_GRADES.map((g) => (
@@ -106,7 +106,7 @@ export function GradeInput({ value, onChange, label }: Props) {
                 type="button"
                 role="menuitem"
                 onClick={() => pick(g)}
-                className={`h-11 rounded-lg font-mono text-sm font-semibold ${
+                className={`h-10 rounded-lg text-sm font-bold ${
                   parsed.mark === g
                     ? "bg-addu text-white"
                     : "bg-slate-100 text-slate-800 hover:bg-addu/10 hover:text-addu dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-addu-light/20"
@@ -124,7 +124,7 @@ export function GradeInput({ value, onChange, label }: Props) {
                 role="menuitem"
                 title={NEUTRAL_LABELS[g]}
                 onClick={() => pick(g)}
-                className={`h-10 rounded-lg font-mono text-xs font-semibold ${
+                className={`h-9 rounded-lg text-xs font-bold ${
                   parsed.mark === g
                     ? "bg-slate-700 text-white dark:bg-slate-300 dark:text-slate-900"
                     : "bg-slate-50 text-slate-500 hover:bg-slate-200 dark:bg-slate-800/60 dark:text-slate-400 dark:hover:bg-slate-700"

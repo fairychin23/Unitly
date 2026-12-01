@@ -1,16 +1,30 @@
 import type { ReactNode } from 'react';
 
-type PageHeaderProps = {
-  title: string;
-  children?: ReactNode;
-};
+/** The blue title band (see .title-band in index.css), spanning the full width of the main column. */
+export function TitleBand({ children, className = '' }: { children?: ReactNode; className?: string }) {
+  return <div className={`title-band ${className}`}>{children}</div>;
+}
 
-/** Page title on a full-width logo-blue block (see .title-band in index.css). */
-export default function PageHeader({ title, children }: PageHeaderProps) {
+const column = 'mx-auto w-full px-4 sm:px-6 lg:px-10';
+
+/** Standard page: blue band with the title, then the content column. */
+export function Page({
+  title,
+  children,
+  width = 'max-w-3xl',
+}: {
+  title: string;
+  children: ReactNode;
+  width?: string;
+}) {
   return (
-    <div className="title-band space-y-2 pt-8 pb-9 text-white sm:pt-12 sm:pb-12">
-      <h1 className="font-serif text-4xl leading-tight font-bold tracking-[0.01em] sm:text-5xl">{title}</h1>
-      {children && <p className="max-w-prose text-sm text-ice sm:text-base">{children}</p>}
-    </div>
+    <>
+      <TitleBand>
+        <div className={`${column} ${width} pt-8 pb-9 sm:pt-10 sm:pb-11`}>
+          <h1 className="text-[2rem] leading-tight font-extrabold tracking-tight sm:text-[2.5rem]">{title}</h1>
+        </div>
+      </TitleBand>
+      <section className={`${column} ${width} space-y-6 py-6 lg:py-8`}>{children}</section>
+    </>
   );
 }

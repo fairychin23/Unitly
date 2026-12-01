@@ -11,6 +11,7 @@ interface Props {
   precise: boolean;
 }
 
+/** One semester: a label row above a compact, hairline-divided table of subjects. */
 export function SemesterCard({ section, actions, precise }: Props) {
   const [newId, setNewId] = useState<string | null>(null);
   const { result } = section;
@@ -18,81 +19,72 @@ export function SemesterCard({ section, actions, precise }: Props) {
   const list = section.key !== "other" ? semesterList(result.qpi, result.gradedUnits, section.hasFailure) : null;
 
   return (
-    <section
-      className={`overflow-hidden rounded-card bg-paper shadow-sheet dark:bg-slate-900 ${
-        projected ? "border border-dashed border-addu/40 dark:border-addu-light/40" : ""
-      }`}
-    >
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
-        <div className="min-w-0 flex-1">
-          <h3 className="flex flex-wrap items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
-            {section.label}
-            {projected && (
-              <span className="rounded-full bg-addu/10 px-2 py-0.5 text-[11px] font-medium text-addu dark:bg-addu-light/15 dark:text-addu-light">
-                Projected
-              </span>
-            )}
-            {list && (
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-300">
-                {list}
-              </span>
-            )}
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            {formatUnits(result.gradedUnits)} / {formatUnits(section.totalUnits)} units graded
-          </p>
-        </div>
-        {section.key !== "other" && (
-          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-600 select-none dark:text-slate-400">
-            <input
-              type="checkbox"
-              checked={section.completed}
-              onChange={(e) => actions.setCompleted(section.key, e.target.checked)}
-              className="size-4 accent-addu"
-            />
-            Completed
-          </label>
+    <section>
+      <header className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1">
+        <h3 className="text-[12.5px] font-extrabold text-ink dark:text-slate-100">{section.label}</h3>
+        {projected && (
+          <span className="rounded-full bg-brand-soft px-2 py-px text-[10.5px] font-bold text-brand">Projected</span>
         )}
-        <div className="text-right">
-          <div className="text-[10px] font-medium tracking-wide text-slate-400 uppercase">Sem QPI</div>
-          <div className="font-mono text-xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
-            {formatQpi(result.qpi, precise)}
-          </div>
-        </div>
+        {list && <span className="rounded-full bg-amber-100 px-2 py-px text-[10.5px] font-bold text-amber-800">{list}</span>}
+        <span className="ml-auto flex items-center gap-3 text-[12px] text-ink-faint">
+          {section.key !== "other" && (
+            <label className="flex cursor-pointer items-center gap-1.5 select-none hover:text-ink-muted">
+              <input
+                type="checkbox"
+                checked={section.completed}
+                onChange={(e) => actions.setCompleted(section.key, e.target.checked)}
+                className="size-3.5 accent-addu"
+              />
+              Completed
+            </label>
+          )}
+          {result.qpi === null ? (
+            <span>no grades yet</span>
+          ) : (
+            <span className="tabular-nums">
+              {formatUnits(result.gradedUnits)}/{formatUnits(section.totalUnits)} u ·{" "}
+              <span className="font-extrabold text-ink">{formatQpi(result.qpi, precise)}</span>
+            </span>
+          )}
+        </span>
       </header>
 
-      <ul className="px-1.5 sm:px-2">
-        {section.rows.map((row) => (
-          <SubjectRow key={row.id} row={row} section={section.key} actions={actions} autoFocus={row.id === newId} />
-        ))}
-      </ul>
-
-      {section.removed.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 px-4 pt-2 text-xs text-slate-500 sm:px-5 dark:text-slate-400">
-          <span>Removed:</span>
-          {section.removed.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              onClick={() => actions.restoreSubject(r.id)}
-              aria-label={`Restore ${r.code}`}
-              title={`Restore ${titleCase(r.title)}`}
-              className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1 font-medium text-slate-600 ring-1 ring-slate-200 transition-colors hover:text-addu hover:ring-addu/40 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700"
-            >
-              {r.code}
-              <span aria-hidden>↺</span>
-            </button>
+      <div
+        className={`overflow-hidden rounded-card border bg-paper dark:bg-slate-900 ${
+          projected ? "border-dashed border-addu/40" : "border-line"
+        }`}
+      >
+        <ul>
+          {section.rows.map((row) => (
+            <SubjectRow key={row.id} row={row} section={section.key} actions={actions} autoFocus={row.id === newId} />
           ))}
-        </div>
-      )}
+        </ul>
 
-      <div className="px-1.5 pt-1 pb-1.5 sm:px-2 sm:pb-2">
+        {section.removed.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-line px-3 py-2 text-[12px] text-ink-faint sm:px-4">
+            <span>Removed:</span>
+            {section.removed.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => actions.restoreSubject(r.id)}
+                aria-label={`Restore ${r.code}`}
+                title={`Restore ${titleCase(r.title)}`}
+                className="inline-flex items-center gap-1 rounded-full bg-surface px-2 py-0.5 font-semibold text-ink-muted ring-1 ring-line transition-colors hover:text-brand hover:ring-brand/30"
+              >
+                {r.code}
+                <span aria-hidden>↺</span>
+              </button>
+            ))}
+          </div>
+        )}
+
         <button
           type="button"
           onClick={() => setNewId(actions.addCustom(section.key))}
-          className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-addu dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-addu-light"
+          className="flex w-full items-center gap-1.5 border-t border-line px-3 py-2.5 text-left text-[12.5px] font-medium text-ink-faint transition-colors hover:bg-surface hover:text-brand sm:px-4"
         >
-          <span className="text-lg leading-none">+</span> Add subject
+          <span className="text-base leading-none">+</span> Add a subject
         </button>
       </div>
     </section>

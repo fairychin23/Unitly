@@ -61,8 +61,8 @@ function UnitsEditor({ row, actions }: { row: RowView; actions: ProgramActions }
           setDraft(String(row.units));
           setEditing(true);
         }}
-        className={`h-9 min-w-10 rounded-md px-1.5 text-sm tabular-nums hover:bg-slate-100 dark:hover:bg-slate-800 ${
-          row.overridden ? "font-semibold text-amber-600 dark:text-amber-400" : "text-slate-600 dark:text-slate-300"
+        className={`h-7 min-w-7 rounded-md px-1 text-[12px] font-semibold tabular-nums hover:bg-slate-100 dark:hover:bg-slate-800 ${
+          row.overridden ? "text-amber-600 dark:text-amber-400" : "text-ink-faint dark:text-slate-300"
         }`}
       >
         {formatUnits(row.units)}
@@ -91,7 +91,7 @@ function RemoveButton({ label, onClick, className = "" }: { label: string; onCli
       aria-label={`Remove ${label}`}
       title="Remove subject"
       onClick={onClick}
-      className={`grid size-9 shrink-0 place-items-center rounded-md text-slate-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 dark:hover:bg-red-950/40 ${className}`}
+      className={`grid size-7 shrink-0 place-items-center rounded-md text-ink-faint transition hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 dark:hover:bg-red-950/40 ${className}`}
     >
       <svg viewBox="0 0 20 20" className="size-4" fill="currentColor" aria-hidden>
         <path d="M6.3 5.3a.75.75 0 0 1 1.06 0L10 7.94l2.64-2.64a.75.75 0 1 1 1.06 1.06L11.06 9l2.64 2.64a.75.75 0 1 1-1.06 1.06L10 10.06 7.36 12.7a.75.75 0 0 1-1.06-1.06L8.94 9 6.3 6.36a.75.75 0 0 1 0-1.06z" />
@@ -106,14 +106,14 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
 
   if (row.custom) {
     return (
-      <li className="flex flex-wrap items-center gap-2 rounded-lg bg-addu/[0.04] px-2.5 py-3 sm:flex-nowrap sm:px-3 dark:bg-addu-light/[0.04]">
+      <li className="flex flex-wrap items-center gap-2 border-b border-line bg-brand-soft/40 px-3 py-2 last:border-b-0 sm:flex-nowrap sm:px-4 dark:bg-addu-light/[0.04]">
         <input
           autoFocus={autoFocus}
           aria-label="Custom subject code"
           placeholder="Code"
           value={row.code}
           onChange={(e) => actions.updateCustom(section, row.id, { code: e.target.value })}
-          className={`${fieldCls} h-9 w-24 font-mono`}
+          className={`${fieldCls} h-9 w-24 font-semibold`}
         />
         <input
           aria-label="Custom subject title"
@@ -144,20 +144,22 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
   }
 
   return (
-    <li className="group flex items-center gap-3 rounded-lg px-2.5 py-3 transition-colors hover:bg-slate-50 sm:px-3">
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-mono text-sm font-semibold text-addu dark:text-addu-light">{row.code}</span>
+    <li className="group flex items-center gap-2 border-b border-line px-3 py-1.5 transition-colors last:border-b-0 hover:bg-surface sm:gap-3 sm:px-4">
+      <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-4">
+        <span className="block text-[13.5px] font-semibold whitespace-nowrap text-ink sm:w-24 sm:shrink-0 dark:text-slate-100">
+          {row.code}
+        </span>
+        <span className="flex min-w-0 items-baseline gap-2">
+          <span className="truncate text-[12.5px] font-medium text-ink-muted dark:text-slate-300">{titleCase(row.title)}</span>
           {(nonCredit || row.excluded) && (
             <span
               title={row.excluded ? "ASF and NSTP grades are not included in the QPI" : undefined}
-              className="rounded bg-slate-100 px-1.5 py-px text-[11px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+              className="shrink-0 rounded bg-slate-100 px-1.5 py-px text-[10.5px] font-semibold whitespace-nowrap text-ink-muted dark:bg-slate-800 dark:text-slate-400"
             >
               {row.excluded ? "not in QPI" : "non-credit"}
             </span>
           )}
-        </div>
-        <p className="text-[0.9375rem] leading-snug text-ink dark:text-slate-300">{titleCase(row.title)}</p>
+        </span>
       </div>
       <UnitsEditor row={row} actions={actions} />
       <GradeInput value={row.gradeText} label={gradeLabel} onChange={(v) => actions.setGrade(row.id, v)} />
