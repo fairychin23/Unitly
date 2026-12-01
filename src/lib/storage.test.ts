@@ -8,13 +8,19 @@ describe("sanitizeState", () => {
       unitOverrides: { a: 3, b: -1, c: "x" },
       completed: { "1-1": true, "1-2": "yes" },
       custom: { "1-1": [{ id: "c1", code: "X", title: "Y", units: 3 }, { id: 2 }] },
+      removed: { a: true, b: "yes" },
     });
     expect(s).toEqual({
       grades: { a: "A" },
       unitOverrides: { a: 3 },
       completed: { "1-1": true },
       custom: { "1-1": [{ id: "c1", code: "X", title: "Y", units: 3 }] },
+      removed: { a: true },
     });
+  });
+
+  it("loads data saved before deleting subjects existed", () => {
+    expect(sanitizeState({ grades: { a: "A" } })?.removed).toEqual({});
   });
 
   it("rejects non-objects", () => {

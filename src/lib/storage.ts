@@ -11,9 +11,11 @@ export interface ProgramState {
   unitOverrides: Record<string, number>;
   custom: Record<string, CustomSubject[]>;
   completed: Record<string, boolean>;
+  /** Curriculum subjects the student deleted (by subject id). Restorable; their grade is kept. */
+  removed: Record<string, true>;
 }
 
-export const emptyState = (): ProgramState => ({ grades: {}, unitOverrides: {}, custom: {}, completed: {} });
+export const emptyState = (): ProgramState => ({ grades: {}, unitOverrides: {}, custom: {}, completed: {}, removed: {} });
 
 const PREFIX = "unitly:v1:";
 const OLD_PREFIX = "blueqpi:v1:"; // name before the rename to Unitly
@@ -70,6 +72,9 @@ export function sanitizeState(v: unknown): ProgramState | null {
 
   if (isObj(v.completed))
     for (const [k, c] of Object.entries(v.completed)) if (c === true) out.completed[k] = true;
+
+  if (isObj(v.removed))
+    for (const [k, r] of Object.entries(v.removed)) if (r === true) out.removed[k] = true;
 
   if (isObj(v.custom))
     for (const [k, list] of Object.entries(v.custom)) {

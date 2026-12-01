@@ -97,4 +97,18 @@ describe("buildSummary", () => {
     expect(sum.years[0].sections[1].hasFailure).toBe(false);
     expect(sum.hasFailure).toBe(true);
   });
+
+  it("drops deleted subjects from QPI and totals and lists them for restoring", () => {
+    const s = emptyState();
+    s.grades = { a: "A", b: "C" };
+    s.removed = { b: true };
+    const sum = buildSummary(program, s);
+    const sem1 = sum.years[0].sections[0];
+
+    expect(sem1.rows.map((r) => r.id)).toEqual(["a", "n"]);
+    expect(sem1.result.qpi).toBe(4);
+    expect(sem1.totalUnits).toBe(3);
+    expect(sem1.removed).toEqual([{ id: "b", code: "B1", title: "" }]);
+    expect(sum.totalUnits).toBe(8);
+  });
 });

@@ -84,6 +84,22 @@ function UnitsEditor({ row, actions }: { row: RowView; actions: ProgramActions }
   );
 }
 
+function RemoveButton({ label, onClick, className = "" }: { label: string; onClick: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      aria-label={`Remove ${label}`}
+      title="Remove subject"
+      onClick={onClick}
+      className={`grid size-9 shrink-0 place-items-center rounded-md text-slate-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 dark:hover:bg-red-950/40 ${className}`}
+    >
+      <svg viewBox="0 0 20 20" className="size-4" fill="currentColor" aria-hidden>
+        <path d="M6.3 5.3a.75.75 0 0 1 1.06 0L10 7.94l2.64-2.64a.75.75 0 1 1 1.06 1.06L11.06 9l2.64 2.64a.75.75 0 1 1-1.06 1.06L10 10.06 7.36 12.7a.75.75 0 0 1-1.06-1.06L8.94 9 6.3 6.36a.75.75 0 0 1 0-1.06z" />
+      </svg>
+    </button>
+  );
+}
+
 export function SubjectRow({ row, section, actions, autoFocus }: Props) {
   const nonCredit = row.units === 0;
   const gradeLabel = row.code || row.title || "custom subject";
@@ -121,24 +137,14 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
             className={`${fieldCls} h-9 w-14 text-center tabular-nums`}
           />
           <GradeInput value={row.gradeText} label={gradeLabel} onChange={(v) => actions.setGrade(row.id, v)} />
-          <button
-            type="button"
-            aria-label={`Remove ${gradeLabel}`}
-            title="Remove subject"
-            onClick={() => actions.removeCustom(section, row.id)}
-            className="grid size-9 place-items-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
-          >
-            <svg viewBox="0 0 20 20" className="size-4" fill="currentColor">
-              <path d="M6.3 5.3a.75.75 0 0 1 1.06 0L10 7.94l2.64-2.64a.75.75 0 1 1 1.06 1.06L11.06 9l2.64 2.64a.75.75 0 1 1-1.06 1.06L10 10.06 7.36 12.7a.75.75 0 0 1-1.06-1.06L8.94 9 6.3 6.36a.75.75 0 0 1 0-1.06z" />
-            </svg>
-          </button>
+          <RemoveButton label={gradeLabel} onClick={() => actions.removeCustom(section, row.id)} />
         </div>
       </li>
     );
   }
 
   return (
-    <li className="flex items-center gap-3 rounded-lg px-2.5 py-3 transition-colors hover:bg-slate-50 sm:px-3">
+    <li className="group flex items-center gap-3 rounded-lg px-2.5 py-3 transition-colors hover:bg-slate-50 sm:px-3">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-mono text-sm font-semibold text-addu dark:text-addu-light">{row.code}</span>
@@ -155,6 +161,11 @@ export function SubjectRow({ row, section, actions, autoFocus }: Props) {
       </div>
       <UnitsEditor row={row} actions={actions} />
       <GradeInput value={row.gradeText} label={gradeLabel} onChange={(v) => actions.setGrade(row.id, v)} />
+      <RemoveButton
+        label={gradeLabel}
+        onClick={() => actions.removeSubject(row.id)}
+        className="-ml-1 sm:opacity-0 sm:group-hover:opacity-100"
+      />
     </li>
   );
 }

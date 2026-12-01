@@ -32,6 +32,8 @@ export interface SectionView {
   hasGrades: boolean;
   /** Any F or FD in this semester, which rules out Dean's and President's List. */
   hasFailure: boolean;
+  /** Curriculum subjects the student deleted from this semester, for restoring. */
+  removed: { id: string; code: string; title: string }[];
 }
 
 export interface YearView {
@@ -88,7 +90,9 @@ export function buildSummary(program: Program, state: ProgramState): QpiSummary 
     };
   };
 
-  const makeSection = (key: string, year: number, semester: number, label: string, rows: RowView[]): SectionView => {
+  const makeSection = (key: string, year: number, semester: number, label: string, curriculum: RowView[]): SectionView => {
+    const rows = curriculum.filter((r) => !state.removed[r.id]);
+    const removed = curriculum.filter((r) => state.removed[r.id]).map(({ id, code, title }) => ({ id, code, title }));
     const all = [...rows, ...(state.custom[key] ?? []).map((c) => toRow(c, true))];
     return {
       key,
@@ -101,6 +105,7 @@ export function buildSummary(program: Program, state: ProgramState): QpiSummary 
       completed: !!state.completed[key],
       hasGrades: all.some((r) => r.grade.mark !== ""),
       hasFailure: anyFailing(all),
+      removed,
     };
   };
 

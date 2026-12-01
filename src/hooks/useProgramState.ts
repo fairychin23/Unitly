@@ -94,6 +94,14 @@ export function useProgramState(programCode: string | null) {
         delete grades[id];
         return { ...s, custom, grades };
       }),
+    /** Hide a curriculum subject from the plan and every QPI. Its grade is kept for restoring. */
+    removeSubject: (id: string) => update((s) => ({ ...s, removed: { ...s.removed, [id]: true } })),
+    restoreSubject: (id: string) =>
+      update((s) => {
+        const removed = { ...s.removed };
+        delete removed[id];
+        return { ...s, removed };
+      }),
     clearGrades: () => update((s) => ({ ...s, grades: {} })),
     replace: (next: ProgramState) => update(() => next),
   };

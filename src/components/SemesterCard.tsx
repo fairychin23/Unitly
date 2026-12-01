@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { SectionView } from "../hooks/useQpiCalculator";
 import type { ProgramActions } from "../hooks/useProgramState";
 import { formatQpi, formatUnits, semesterList } from "../lib/qpi";
+import { titleCase } from "../lib/text";
 import { SubjectRow } from "./SubjectRow";
 
 interface Props {
@@ -65,6 +66,25 @@ export function SemesterCard({ section, actions, precise }: Props) {
           <SubjectRow key={row.id} row={row} section={section.key} actions={actions} autoFocus={row.id === newId} />
         ))}
       </ul>
+
+      {section.removed.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 px-4 pt-2 text-xs text-slate-500 sm:px-5 dark:text-slate-400">
+          <span>Removed:</span>
+          {section.removed.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              onClick={() => actions.restoreSubject(r.id)}
+              aria-label={`Restore ${r.code}`}
+              title={`Restore ${titleCase(r.title)}`}
+              className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1 font-medium text-slate-600 ring-1 ring-slate-200 transition-colors hover:text-addu hover:ring-addu/40 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700"
+            >
+              {r.code}
+              <span aria-hidden>↺</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="px-1.5 pt-1 pb-1.5 sm:px-2 sm:pb-2">
         <button
