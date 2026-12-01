@@ -40,6 +40,7 @@ export const KEYS = {
   theme: `${PREFIX}theme`,
   sidebarCollapsed: `${PREFIX}sidebar-collapsed`,
   gradeCalc: `${PREFIX}grade-calculator`,
+  semesterCalc: `${PREFIX}semester-calculator`,
   program: (code: string) => `${PREFIX}program:${code}`,
 };
 

@@ -4,6 +4,7 @@ import { KEYS, readItem, writeItem } from '../lib/storage';
 import {
   BookOpen,
   Calculator,
+  CalendarCheck,
   CalendarDays,
   ChartLine,
   House,
@@ -16,6 +17,7 @@ import { SidebarSlotContext } from './sidebarSlot';
 const navLinks = [
   { to: '/', label: 'Home', short: 'Home', Icon: House, end: true },
   { to: '/calculator', label: 'QPI calculator', short: 'QPI', Icon: ChartLine, end: false },
+  { to: '/semester', label: 'Semester QPI', short: 'Semester', Icon: CalendarCheck, end: false },
   { to: '/grades', label: 'Grade calculator', short: 'Grades', Icon: Calculator, end: false },
   { to: '/schedule', label: 'Schedule', short: 'Schedule', Icon: CalendarDays, end: false },
   { to: '/how-it-works', label: 'About QPI', short: 'About', Icon: BookOpen, end: false },
@@ -135,7 +137,7 @@ export default function Layout() {
 
         <nav
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
         >
           {navLinks.map(({ to, short, Icon, end }) => (
             <NavLink

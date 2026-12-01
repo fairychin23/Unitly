@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { renderPng, shareOrDownload } from '../lib/shareImage';
+import { CalendarExportDialog } from '../components/CalendarExportDialog';
 import Card from '../components/Card';
 import { Page } from '../components/PageHeader';
 import {
@@ -12,7 +13,7 @@ import {
 } from '../lib/schedule';
 import { titleCase } from '../lib/text';
 import type { Day, Subject } from '../types/schedule';
-import { ChevronDown } from 'lucide-react';
+import { CalendarPlus, ChevronDown } from 'lucide-react';
 
 const STORAGE_KEY = 'unitly.schedule.v1';
 
@@ -104,6 +105,7 @@ export default function Schedule() {
 
   const photoRef = useRef<HTMLDivElement>(null);
   const [photoState, setPhotoState] = useState<'idle' | 'working' | 'error'>('idle');
+  const [exporting, setExporting] = useState(false);
 
   const savePhoto = async (node: HTMLElement, name: string) => {
     setPhotoState('working');
@@ -243,6 +245,14 @@ export default function Schedule() {
             >
               {photoState === 'working' ? 'Making photo…' : 'Save as photo'}
             </button>
+            <button
+              type="button"
+              onClick={() => setExporting(true)}
+              className="press inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-paper px-5 py-2.5 text-sm font-medium text-ink hover:border-brand/30 hover:text-brand"
+            >
+              <CalendarPlus aria-hidden className="size-4" />
+              Add to calendar
+            </button>
             <p className="text-center text-xs text-ink-muted sm:text-left" aria-live="polite">
               {photoState === 'error'
                 ? "Couldn't make the photo. Try again, or take a screenshot."
@@ -251,6 +261,9 @@ export default function Schedule() {
           </div>
 
           <SubjectList subjects={subjects} />
+          {exporting && (
+            <CalendarExportDialog subjects={subjects} onClose={() => setExporting(false)} />
+          )}
         </>
       )}
     </Page>

@@ -5,6 +5,7 @@ import Calculator from './pages/Calculator';
 import HowItWorks from './pages/HowItWorks';
 import Schedule from './pages/Schedule';
 import GradeCalculator from './pages/GradeCalculator';
+import SemesterCalculator from './pages/SemesterCalculator';
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Landing />} />
         <Route path="calculator" element={<Calculator />} />
+        <Route path="semester" element={<SemesterCalculator />} />
         <Route path="grades" element={<GradeCalculator />} />
         <Route path="schedule" element={<Schedule />} />
         <Route path="how-it-works" element={<HowItWorks />} />
