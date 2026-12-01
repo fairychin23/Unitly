@@ -1,6 +1,6 @@
-import type { Program } from "../types/curriculum";
-import { parseGrade } from "./grades";
-import { emptyState, type CustomSubject, type ProgramState } from "./storage";
+import type { Program } from '../types/curriculum';
+import { parseGrade } from './grades';
+import { emptyState, type CustomSubject, type ProgramState } from './storage';
 
 /** One row of the AdDU SIS "Curriculum / Grades" table. */
 export interface SisRow {
@@ -19,13 +19,13 @@ export interface SisParseResult {
   skipped: string[];
 }
 
-const GRADE_TOKEN = "(?:A|B\\+|B|C\\+|C|D|FD|F|WP|W|S|U|INC|\\d(?:\\.\\d+)?)";
-const CODE = "[A-Za-z]{1,6}\\s?\\d{1,5}[A-Za-z]?";
+const GRADE_TOKEN = '(?:A|B\\+|B|C\\+|C|D|FD|F|WP|W|S|U|INC|\\d(?:\\.\\d+)?)';
+const CODE = '[A-Za-z]{1,6}\\s?\\d{1,5}[A-Za-z]?';
 /** Fallback for pastes where the tabs became runs of spaces. */
 const SPACED_ROW = new RegExp(
   `^(\\d)\\s*(?:st|nd|rd|th)\\s*Yr\\.?\\s+(1st\\s+Semester|2nd\\s+Semester|Summer|Intersession)\\s+(${CODE})\\s+(.+?)\\s+(\\d+(?:\\.\\d+)?)` +
     `(?:\\s+(${GRADE_TOKEN}))?(?:\\s+(${CODE}(?:\\s*,\\s*${CODE})*))?\\s*$`,
-  "i",
+  'i',
 );
 
 export function parseYear(cell: string): number {
@@ -43,17 +43,24 @@ export function parseSemester(cell: string): number {
 
 const isHeader = (line: string) => /subj\.?\s*no|descriptive\s+title/i.test(line);
 
-function toRow(year: string, sem: string, code: string, title: string, units: string, grade: string): SisRow | null {
+function toRow(
+  year: string,
+  sem: string,
+  code: string,
+  title: string,
+  units: string,
+  grade: string,
+): SisRow | null {
   const u = Number(units);
   if (!code.trim() || !Number.isFinite(u) || u < 0) return null;
   const g = parseGrade(grade);
   return {
     year: parseYear(year),
     semester: parseSemester(sem),
-    code: code.trim().replace(/\s+/g, " "),
-    title: title.trim().replace(/\s+/g, " "),
+    code: code.trim().replace(/\s+/g, ' '),
+    title: title.trim().replace(/\s+/g, ' '),
     units: u,
-    grade: g.valid ? g.mark : "",
+    grade: g.valid ? g.mark : '',
   };
 }
 
@@ -63,17 +70,17 @@ export function parseSis(text: string): SisParseResult {
   const skipped: string[] = [];
 
   for (const raw of text.split(/\r?\n/)) {
-    const line = raw.replace(/\u00a0/g, " ");
+    const line = raw.replace(/\u00a0/g, ' ');
     if (!line.trim() || isHeader(line)) continue;
 
     let row: SisRow | null = null;
-    const cells = line.split("\t").map((c) => c.trim());
+    const cells = line.split('\t').map((c) => c.trim());
     if (cells.length >= 5) {
-      const [year, sem, code, title, units, grade = ""] = cells;
+      const [year, sem, code, title, units, grade = ''] = cells;
       row = toRow(year, sem, code, title, units, grade);
     } else {
       const m = SPACED_ROW.exec(line.trim());
-      if (m) row = toRow(m[1], m[2], m[3], m[4], m[5], m[6] ?? "");
+      if (m) row = toRow(m[1], m[2], m[3], m[4], m[5], m[6] ?? '');
     }
 
     if (row) rows.push(row);
@@ -83,18 +90,59 @@ export function parseSis(text: string): SisParseResult {
   return { rows, skipped };
 }
 
-export const normCode = (code: string) => code.toUpperCase().replace(/\s+/g, "");
+export const normCode = (code: string) => code.toUpperCase().replace(/\s+/g, '');
+
+const STOP = new Set(['AND', 'OF', 'THE', 'IN', 'FOR', 'TO', 'A', 'AN', 'WITH', 'ON']);
+/** Words that mark a different component of the same course; these must agree. */
+const PARTS = new Set(['LEC', 'LAB', 'LABORATORY', 'LECTURE', 'RLE']);
+
+const titleWords = (t: string) =>
+  t
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, ' ')
+    .split(' ')
+    .filter((w) => w && !STOP.has(w));
+
+/**
+ * Whether two titles name the same subject, allowing small wording changes
+ * ("Child, and Adolescent" vs "Child, Adolescent", "PATH-FIT I" vs "PATHFIT 1" aside).
+ * Uses word overlap (Dice ≥ 0.6) and requires Lec / Lab / RLE to agree.
+ */
+export function sameSubjectTitle(a: string, b: string): boolean {
+  const wa = titleWords(a);
+  const wb = titleWords(b);
+  if (!wa.length || !wb.length) return true; // nothing to compare against: trust the code
+  const pa = wa
+    .filter((w) => PARTS.has(w))
+    .sort()
+    .join();
+  const pb = wb
+    .filter((w) => PARTS.has(w))
+    .sort()
+    .join();
+  if (pa !== pb) return false;
+  const sb = new Set(wb);
+  const shared = new Set(wa.filter((w) => sb.has(w))).size;
+  return (2 * shared) / (new Set(wa).size + sb.size) >= 0.6;
+}
 
 const sectionKey = (r: { year: number; semester: number }) =>
-  r.year > 0 && r.semester > 0 ? `${r.year}-${r.semester}` : "other";
+  r.year > 0 && r.semester > 0 ? `${r.year}-${r.semester}` : 'other';
 
 /** Share of the pasted subject codes that appear anywhere in each program, best first. */
-export function rankPrograms(programs: Program[], rows: SisRow[]): { program: Program; score: number }[] {
+export function rankPrograms(
+  programs: Program[],
+  rows: SisRow[],
+): { program: Program; score: number }[] {
   const codes = new Set(rows.map((r) => normCode(r.code)));
   if (!codes.size) return [];
   return programs
     .map((program) => {
-      const own = new Set(program.years.flatMap((y) => y.semesters.flatMap((s) => s.subjects.map((x) => normCode(x.code)))));
+      const own = new Set(
+        program.years.flatMap((y) =>
+          y.semesters.flatMap((s) => s.subjects.map((x) => normCode(x.code))),
+        ),
+      );
       let hits = 0;
       for (const c of codes) if (own.has(c)) hits++;
       return { program, score: hits / codes.size };
@@ -117,7 +165,8 @@ export interface SisImportResult {
 }
 
 let seq = 0;
-const newId = () => `custom-${Date.now().toString(36)}-${(seq++).toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+const newId = () =>
+  `custom-${Date.now().toString(36)}-${(seq++).toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 
 /**
  * Build a fresh plan that mirrors the SIS: same subjects, same semesters, same grades.
@@ -128,15 +177,16 @@ export function buildSisState(program: Program, rows: SisRow[]): SisImportResult
   const state = emptyState();
 
   // Curriculum subjects per section, queued by code so duplicates are consumed once each.
-  const bySection = new Map<string, Map<string, { id: string; units: number }[]>>();
+  const bySection = new Map<string, Map<string, { id: string; units: number; title: string }[]>>();
   const allIds: string[] = [];
   for (const y of program.years)
     for (const s of y.semesters) {
       const key = sectionKey({ year: y.year, semester: s.semester });
-      const codes = bySection.get(key) ?? new Map<string, { id: string; units: number }[]>();
+      const codes =
+        bySection.get(key) ?? new Map<string, { id: string; units: number; title: string }[]>();
       for (const sub of s.subjects) {
         const c = normCode(sub.code);
-        codes.set(c, [...(codes.get(c) ?? []), { id: sub.id, units: sub.units }]);
+        codes.set(c, [...(codes.get(c) ?? []), { id: sub.id, units: sub.units, title: sub.title }]);
         allIds.push(sub.id);
       }
       bySection.set(key, codes);
@@ -149,7 +199,11 @@ export function buildSisState(program: Program, rows: SisRow[]): SisImportResult
 
   for (const row of rows) {
     const key = sectionKey(row);
-    const hit = bySection.get(key)?.get(normCode(row.code))?.find((x) => !used.has(x.id));
+    // Same code is not enough: curriculum revisions reuse codes for different subjects.
+    const hit = bySection
+      .get(key)
+      ?.get(normCode(row.code))
+      ?.find((x) => !used.has(x.id) && sameSubjectTitle(x.title, row.title));
     let id: string;
     if (hit) {
       id = hit.id;
@@ -158,14 +212,20 @@ export function buildSisState(program: Program, rows: SisRow[]): SisImportResult
       matched++;
     } else {
       id = newId();
-      const custom: CustomSubject = { id, code: row.code, title: row.title, units: row.units, imported: true };
+      const custom: CustomSubject = {
+        id,
+        code: row.code,
+        title: row.title,
+        units: row.units,
+        imported: true,
+      };
       (state.custom[key] ??= []).push(custom);
       added++;
     }
     if (row.grade) {
       state.grades[id] = row.grade;
       graded++;
-      if (key !== "other") state.completed[key] = true;
+      if (key !== 'other') state.completed[key] = true;
     }
   }
 
@@ -176,5 +236,12 @@ export function buildSisState(program: Program, rows: SisRow[]): SisImportResult
       hidden++;
     }
 
-  return { state, matched, added, hidden, graded, completedSections: Object.keys(state.completed).length };
+  return {
+    state,
+    matched,
+    added,
+    hidden,
+    graded,
+    completedSections: Object.keys(state.completed).length,
+  };
 }
