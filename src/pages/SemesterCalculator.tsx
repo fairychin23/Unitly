@@ -149,7 +149,13 @@ export default function SemesterCalculator() {
           <p className="eyebrow !text-ice">Semester QPI</p>
           <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
             <span className="figure text-[3.25rem]">
-              {result.qpi === null ? '—' : formatQpi(shownQpi)}
+              {result.qpi === null ? (
+                <span className="figure-ghost" aria-label="No QPI yet">
+                  0.00
+                </span>
+              ) : (
+                formatQpi(shownQpi)
+              )}
             </span>
             {result.list && (
               <span

@@ -25,13 +25,28 @@ const THEMES: Record<ThemePreference, { label: string; Icon: typeof Sun; next: T
     dark: { label: 'Dark', Icon: Moon, next: 'system' },
   };
 
-const navLinks = [
+/** `phoneTab: false` keeps a link out of the phone tab bar (it lives in the header there). */
+const navLinks: {
+  to: string;
+  label: string;
+  short: string;
+  Icon: typeof House;
+  end: boolean;
+  phoneTab?: boolean;
+}[] = [
   { to: '/', label: 'Home', short: 'Home', Icon: House, end: true },
   { to: '/calculator', label: 'QPI calculator', short: 'QPI', Icon: ChartLine, end: false },
   { to: '/semester', label: 'Semester QPI', short: 'Semester', Icon: CalendarCheck, end: false },
   { to: '/grades', label: 'Grade calculator', short: 'Grades', Icon: Calculator, end: false },
   { to: '/schedule', label: 'Schedule', short: 'Schedule', Icon: CalendarDays, end: false },
-  { to: '/how-it-works', label: 'About QPI', short: 'About', Icon: BookOpen, end: false },
+  {
+    to: '/how-it-works',
+    label: 'About QPI',
+    short: 'About',
+    Icon: BookOpen,
+    end: false,
+    phoneTab: false,
+  },
 ];
 
 /**
@@ -96,12 +111,27 @@ export default function Layout() {
               <Smartphone aria-hidden className="size-3.5" />
               Saved on this device
             </span>
+            {/* On phones About isn't a tab, so it sits here as an icon. */}
+            <NavLink
+              to="/how-it-works"
+              aria-label="About QPI"
+              title="About QPI"
+              className={({ isActive }) =>
+                `press ml-auto grid size-8 place-items-center rounded-full border transition-colors sm:ml-3 lg:hidden ${
+                  isActive
+                    ? 'border-brand/30 bg-brand-soft text-brand'
+                    : 'border-line text-ink-muted hover:bg-surface hover:text-ink'
+                }`
+              }
+            >
+              <BookOpen aria-hidden className="size-4" />
+            </NavLink>
             <button
               type="button"
               onClick={() => setTheme(THEMES[theme].next)}
               aria-label={`Theme: ${THEMES[theme].label}. Switch to ${THEMES[THEMES[theme].next].label}`}
               title={`Theme: ${THEMES[theme].label} (click for ${THEMES[THEMES[theme].next].label})`}
-              className="press ml-auto inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-2.5 text-[12px] font-semibold text-ink-muted transition-colors hover:bg-surface hover:text-ink sm:ml-3"
+              className="press ml-2 inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-2.5 text-[12px] font-semibold text-ink-muted transition-colors hover:bg-surface hover:text-ink sm:ml-3"
             >
               <span key={theme} className="inline-flex animate-pop">
                 <ThemeIcon aria-hidden className="size-3.5" />
@@ -162,21 +192,23 @@ export default function Layout() {
 
         <nav
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
         >
-          {navLinks.map(({ to, short, Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 py-2 text-[11px] ${isActive ? 'font-bold text-brand' : 'font-medium text-ink-faint'}`
-              }
-            >
-              <Icon aria-hidden className="size-5" />
-              {short}
-            </NavLink>
-          ))}
+          {navLinks
+            .filter((l) => l.phoneTab !== false)
+            .map(({ to, short, Icon, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  `flex flex-col items-center gap-0.5 py-2 text-[11px] ${isActive ? 'font-bold text-brand' : 'font-medium text-ink-faint'}`
+                }
+              >
+                <Icon aria-hidden className="size-5" />
+                {short}
+              </NavLink>
+            ))}
         </nav>
       </div>
     </SidebarSlotContext.Provider>

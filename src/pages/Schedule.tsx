@@ -127,12 +127,12 @@ export default function Schedule() {
   return (
     <Page title="Schedule" width="max-w-4xl">
       {hasSchedule ? (
-        <details className="group rounded-card bg-paper shadow-raise">
-          <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-medium sm:px-6">
+        <details className="group animate-rise rounded-card border border-line bg-paper">
+          <summary className="flex cursor-pointer list-none items-center justify-between rounded-card px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-surface sm:px-6">
             Edit pasted schedule
             <ChevronDown
               aria-hidden
-              className="size-4 text-ink-muted transition-transform group-open:rotate-180"
+              className="size-4 text-ink-muted transition-transform duration-200 group-open:rotate-180"
             />
           </summary>
           <div className="px-5 pb-5 sm:px-6 sm:pb-6">
@@ -145,7 +145,7 @@ export default function Schedule() {
           </div>
         </details>
       ) : (
-        <Card>
+        <Card className="animate-rise">
           <PasteForm
             draft={draft}
             setDraft={setDraft}
@@ -156,7 +156,7 @@ export default function Schedule() {
       )}
 
       {warnings.length > 0 && (
-        <ul className="space-y-1 rounded-card border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <ul className="animate-fade-in space-y-1 rounded-card border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           {warnings.map((w) => (
             <li key={w}>{w}</li>
           ))}
@@ -173,7 +173,7 @@ export default function Schedule() {
       {hasSchedule && (
         <>
           {conflicts.length > 0 && (
-            <div className="rounded-card border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+            <div className="animate-fade-in rounded-card border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
               <p className="font-medium">Schedule conflict</p>
               <ul className="mt-1 space-y-0.5">
                 {conflicts.map((c, i) => (
@@ -188,7 +188,7 @@ export default function Schedule() {
 
           {/* Plain wrapper so the photo's margin lands outside the sheet. */}
           <div ref={photoRef}>
-            <div className="rounded-sheet bg-paper p-3 shadow-sheet sm:p-6">
+            <div className="animate-rise rounded-card border border-line bg-paper p-3 [animation-delay:60ms] sm:p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1 sm:mb-5 sm:px-0">
                 <div>
                   <h2 className="text-lg font-extrabold tracking-tight">My classes</h2>
@@ -208,7 +208,7 @@ export default function Schedule() {
                       type="button"
                       onClick={() => setView(v)}
                       aria-pressed={view === v}
-                      className={`rounded-full px-3.5 py-1.5 font-medium transition-colors ${
+                      className={`press rounded-full px-3.5 py-1.5 font-medium transition-colors duration-200 ${
                         view === v
                           ? 'bg-paper text-brand shadow-raise'
                           : 'text-ink-muted hover:text-ink'
@@ -220,19 +220,21 @@ export default function Schedule() {
                 </div>
               </div>
 
-              {view === 'day' ? (
-                <DayView
-                  subjects={subjects}
-                  days={days}
-                  selected={selectedDay}
-                  onSelect={setPickedDay}
-                  today={today}
-                />
-              ) : view === 'week' ? (
-                <WeekView subjects={subjects} days={days} />
-              ) : (
-                <CardsView subjects={subjects} days={days} />
-              )}
+              <div key={view} className="animate-fade-in">
+                {view === 'day' ? (
+                  <DayView
+                    subjects={subjects}
+                    days={days}
+                    selected={selectedDay}
+                    onSelect={setPickedDay}
+                    today={today}
+                  />
+                ) : view === 'week' ? (
+                  <WeekView subjects={subjects} days={days} />
+                ) : (
+                  <CardsView subjects={subjects} days={days} />
+                )}
+              </div>
             </div>
           </div>
 
@@ -243,7 +245,7 @@ export default function Schedule() {
                 if (photoRef.current) void savePhoto(photoRef.current, `unitly-schedule-${view}`);
               }}
               disabled={photoState === 'working'}
-              className="rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-raise transition-colors hover:bg-brand-hover disabled:cursor-wait disabled:opacity-60"
+              className="press rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-[0_8px_20px_-10px_rgb(3_62_165/0.8)] hover:bg-brand-hover disabled:cursor-wait disabled:opacity-60"
             >
               {photoState === 'working' ? 'Making photo…' : 'Save as photo'}
             </button>
@@ -311,7 +313,7 @@ function PasteForm({
         <button
           type="submit"
           disabled={!draft.trim()}
-          className="rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
+          className="press rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-[0_8px_20px_-10px_rgb(3_62_165/0.8)] hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
         >
           Make schedule
         </button>
@@ -370,9 +372,9 @@ function DayView({
               role="tab"
               aria-selected={active}
               onClick={() => onSelect(d)}
-              className={`flex min-w-[3.25rem] flex-1 flex-col items-center rounded-2xl px-2 py-2 text-xs transition-colors ${
+              className={`press flex min-w-[3.25rem] flex-1 flex-col items-center rounded-card px-2 py-2 text-xs transition-colors duration-200 ${
                 active
-                  ? 'bg-brand text-white shadow-raise'
+                  ? 'bg-brand text-white shadow-[0_8px_18px_-10px_rgb(3_62_165/0.8)]'
                   : 'bg-paper text-ink-muted ring-1 ring-line ring-inset hover:text-ink'
               }`}
             >
@@ -556,7 +558,7 @@ function CardsView({ subjects, days }: { subjects: Subject[]; days: Day[] }) {
 
 function SubjectList({ subjects }: { subjects: Subject[] }) {
   return (
-    <div className="space-y-3">
+    <div className="animate-rise space-y-3 [animation-delay:120ms]">
       <h2 className="text-sm font-semibold">Subjects</h2>
       <ul className="divide-y divide-line rounded-card border border-line bg-paper">
         {subjects.map((s) => (

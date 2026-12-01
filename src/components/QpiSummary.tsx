@@ -82,7 +82,13 @@ export function QpiSummary({ summary, precise, onTogglePrecise, variant, tone = 
 
       <div className="flex flex-wrap items-end gap-x-3 gap-y-1.5">
         <span className={`figure ${c.figure} ${compact ? 'text-[3.25rem]' : 'text-[2.75rem]'}`}>
-          {cum.qpi === null ? formatQpi(null) : formatQpi(shownQpi, precise)}
+          {cum.qpi === null ? (
+            <span className="figure-ghost" aria-label="No QPI yet">
+              {precise ? '0.0000' : '0.00'}
+            </span>
+          ) : (
+            formatQpi(shownQpi, precise)
+          )}
         </span>
         {honor ? (
           <span

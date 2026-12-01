@@ -61,21 +61,22 @@ function UnitsEditor({ row, actions }: { row: RowView; actions: ProgramActions }
         tabIndex={-1}
         title={
           row.overridden
-            ? `Edited (curriculum: ${formatUnits(row.baseUnits)}). Click to change.`
+            ? `Changed from the curriculum's ${formatUnits(row.baseUnits)} units. Click to edit.`
             : 'Click to edit units'
         }
         onClick={() => {
           setDraft(String(row.units));
           setEditing(true);
         }}
-        className={`h-7 min-w-7 rounded-md px-1 text-[12px] font-semibold tabular-nums hover:bg-slate-100 dark:hover:bg-slate-800 ${
-          row.overridden
-            ? 'text-amber-600 dark:text-amber-400'
-            : 'text-ink-faint dark:text-slate-300'
+        className={`relative h-7 min-w-7 rounded-md px-1 text-[12px] font-semibold tabular-nums hover:bg-slate-100 ${
+          row.overridden ? 'text-ink-muted' : 'text-ink-faint'
         }`}
       >
         {formatUnits(row.units)}
-        {row.overridden && '*'}
+        {/* Quiet marker for units that differ from the curriculum (edited or from the SIS). */}
+        {row.overridden && (
+          <span aria-hidden className="absolute top-1 right-0.5 size-1 rounded-full bg-brand" />
+        )}
       </button>
       {row.overridden && (
         <button
@@ -84,7 +85,7 @@ function UnitsEditor({ row, actions }: { row: RowView; actions: ProgramActions }
           aria-label={`Reset units for ${row.code}`}
           title="Reset to curriculum units"
           onClick={() => actions.setUnitOverride(row.id, null)}
-          className="grid size-5 place-items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+          className="grid size-5 place-items-center text-slate-400 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:text-slate-700 focus-visible:opacity-100"
         >
           <RotateCcw aria-hidden className="size-3" />
         </button>

@@ -529,6 +529,11 @@
     grid-template-rows: 0fr;
     opacity: 0;
   }
+  /* Placeholder for a big figure before there's a value: faint digits instead of a dash
+     (an em dash at this size and weight reads as a broken bar). */
+  .figure-ghost {
+    opacity: 0.28;
+  }
   /* Big extra-bold figures with tight tracking (the QPI readouts). */
   .figure {
     font-weight: 800;

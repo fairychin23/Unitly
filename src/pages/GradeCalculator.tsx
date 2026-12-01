@@ -121,7 +121,13 @@ export default function GradeCalculator() {
           <p className="eyebrow !text-ice">{projected ? 'Projected grade' : 'Final grade'}</p>
           <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
             <span className="figure text-[3.25rem]">
-              {result.percent === null ? '—' : fmt(result.percent)}
+              {result.percent === null ? (
+                <span className="figure-ghost" aria-label="No grade yet">
+                  0.00
+                </span>
+              ) : (
+                fmt(result.percent)
+              )}
             </span>
             {result.letter && (
               <span className="mb-1.5 rounded-full bg-white px-2.5 py-0.5 text-[12px] font-extrabold text-brand">
