@@ -45,21 +45,25 @@
    * controls inside them use the smaller steps; actions (buttons, nav, badges) are pills.
    */
   /*
+   * Entrances fill `backwards` (hidden during their delay, then released), never `both`: a
+   * transform animation that keeps filling turns its element into the containing block for
+   * `position: fixed` descendants. Exits fill `both` so they stay gone until unmount.
+   *
    * Motion: quick, decelerating entrances (things arrive and settle) and faster exits.
    * Every animation is switched off under prefers-reduced-motion (see the end of this file).
    */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-quint: cubic-bezier(0.64, 0, 0.78, 0);
-  --animate-page-in: page-in 420ms var(--ease-out-quint) both;
-  --animate-rise: rise 460ms var(--ease-out-quint) both;
-  --animate-fade-in: fade-in 260ms var(--ease-out-quint) both;
+  --animate-page-in: page-in 420ms var(--ease-out-quint) backwards;
+  --animate-rise: rise 460ms var(--ease-out-quint) backwards;
+  --animate-fade-in: fade-in 260ms var(--ease-out-quint) backwards;
   --animate-fade-out: fade-out 200ms var(--ease-in-quint) both;
-  --animate-dialog-in: dialog-in 380ms var(--ease-out-expo) both;
+  --animate-dialog-in: dialog-in 380ms var(--ease-out-expo) backwards;
   --animate-dialog-out: dialog-out 200ms var(--ease-in-quint) both;
-  --animate-sheet-in: sheet-in 420ms var(--ease-out-expo) both;
+  --animate-sheet-in: sheet-in 420ms var(--ease-out-expo) backwards;
   --animate-sheet-out: sheet-out 220ms var(--ease-in-quint) both;
-  --animate-pop: pop 520ms var(--ease-out-expo) both;
+  --animate-pop: pop 520ms var(--ease-out-expo) backwards;
 
   @keyframes page-in {
     from { opacity: 0; transform: translateY(6px); }

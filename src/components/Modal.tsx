@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 interface Props {
@@ -56,7 +57,9 @@ export function Modal({
     };
   }, [close]);
 
-  return (
+  // Portal to <body> so `position: fixed` is always relative to the window, even when an
+  // ancestor has a transform (page transitions) that would otherwise trap it.
+  return createPortal(
     <div
       className={`fixed inset-0 z-50 flex items-end justify-center bg-navy/40 backdrop-blur-[2px] sm:items-center sm:p-4 ${
         closing ? 'animate-fade-out' : 'animate-fade-in'
@@ -98,6 +101,7 @@ export function Modal({
           </footer>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
